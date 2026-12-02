@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-09",
+  "stage": "Gate 7 React local implementation",
+  "lint": "PASS",
+  "build": "PASS with existing >500 kB chunk warning",
+  "localRegression": {
+    "passed": 37,
+    "total": 37
+  },
+  "browserRouteChecks": 100,
+  "browserInteractionChecks": 16,
+  "screenshots": 11,
+  "logoByteIdentical": true,
+  "contrastPairs": 36,
+  "protectedSourceUnchanged": true,
+  "cloudWrites": 0,
+  "flutterChanged": false,
+  "deployed": false
+}

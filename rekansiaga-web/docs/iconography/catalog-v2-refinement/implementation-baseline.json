@@ -1,0 +1,357 @@
+{
+  "date": "2026-11-10",
+  "purpose": "Pre-implementation baseline for approved React iconography migration",
+  "existingTargetFiles": [
+    {
+      "path": "src/features/maps/PublicMap.tsx",
+      "sha256": "8d22994524ce54a82870aa8f29097dbe6bd02239fde9c6e41b5b3fed70ba2a25"
+    },
+    {
+      "path": "src/features/maps/MapScaffold.tsx",
+      "sha256": "141931cf2bb067ac55fcd1edc04c82ee5ecbfa4d3fd979586e9454ac0b5bdaf3"
+    },
+    {
+      "path": "src/pages/public/GuidePage.tsx",
+      "sha256": "47a60b9ae57dff70f9408b0303d16cfd9c87e24977d7419eb708653001f459d8"
+    },
+    {
+      "path": "src/pages/admin/AdminDashboardPage.tsx",
+      "sha256": "3327295d6a5764d7bfb9def0833739a5afbf97feb759212e391374a7ccb45fbf"
+    },
+    {
+      "path": "src/components/ui/Alert.tsx",
+      "sha256": "fd2fd1f4dc863f32adb5da9ec8fb14238b28e16808c359a69b547a568ee65f0b"
+    },
+    {
+      "path": "src/features/articles/FeaturedArticle.tsx",
+      "sha256": "7d47c1194f97f9fac9d4530a1e49bd0e7d26dacfbc759b661736cf36a42d17a3"
+    },
+    {
+      "path": "src/styles/public.css",
+      "sha256": "2a8a34a9b34bc1ec93bf0a1819803ca7d8470b86d223eb6aa0dc9ed73cb457e8"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "src/features/content/articleAdminService.ts",
+      "sha256": "5d323b86694f31da713c86c50742366afffda25317508f22df4ec88f5e7336e5"
+    },
+    {
+      "path": "src/features/content/ArticleImagePicker.tsx",
+      "sha256": "6269569c733fef26402fd81c3f3c8496e952f644c3dab1b560cf4ec7ac495c20"
+    },
+    {
+      "path": "src/features/content/articleMedia.ts",
+      "sha256": "da8af94c0d351a078cf01a2bbb8f4057e1771822085b3a1083995d375e5fa041"
+    },
+    {
+      "path": "src/features/content/ArticleWorkspace.tsx",
+      "sha256": "4b926ef9da2aede53a9e3d2c47fb550587819044c4d14d76411a3323d5a8d28d"
+    },
+    {
+      "path": "src/features/content/contentService.ts",
+      "sha256": "21111008cddf2bb2520c71dacb917da06529672141434d075aa53020cb667606"
+    },
+    {
+      "path": "src/features/content/contracts.ts",
+      "sha256": "533936de3293f958f111e9dcfa1c402878a329112bee6617d34d0bf46781dfec"
+    },
+    {
+      "path": "src/features/content/demoStore.ts",
+      "sha256": "f3d86ce66a6b6c68f776d82156c7f6bbe71d1cc7ea5917e40ef60ad3a2f1057c"
+    },
+    {
+      "path": "src/features/content/EnvironmentNotice.tsx",
+      "sha256": "b829eaca69c87c953f2471eb95d1df0e6faa4d6ac87e763a836afff79bbdc3dd"
+    },
+    {
+      "path": "src/features/content/eventFeed.ts",
+      "sha256": "f18079c18f7fa1cf51e02d9e244cad52dc7fca593d36a9481deb09e8446568b7"
+    },
+    {
+      "path": "src/features/content/EventImagePicker.tsx",
+      "sha256": "0e6fa6fca19e0e3bc32c0305cc0cb9dc0fe19557fffa74a04a5080bb547271d6"
+    },
+    {
+      "path": "src/features/content/eventMedia.ts",
+      "sha256": "bf67aff6f9a4edcaaeb09d080709c96ff8b39ea1e768ce3d9141fce88b622297"
+    },
+    {
+      "path": "src/features/content/usePublicConfig.ts",
+      "sha256": "d5c7c22077a13de0c61e71ec4c83f2d0fc9a120a2f75a9cb949790abb2fdad56"
+    },
+    {
+      "path": "src/features/content/usePublicContent.ts",
+      "sha256": "dded78166c388514ba6bb44262bac61a8a15a4b0ef5cb82099250b80ec81567e"
+    },
+    {
+      "path": "src/features/auth/AuthContext.ts",
+      "sha256": "03a4de26a776a60bd93a48bbdb3da9c71e1639ac4cb1ae75d464d9885aa359b9"
+    },
+    {
+      "path": "src/features/auth/authLifecycle.ts",
+      "sha256": "97d129541a2068f3fee94f64af496a4a54f969a379e1eb4d375fd9d693da3e29"
+    },
+    {
+      "path": "src/features/auth/authService.ts",
+      "sha256": "37e8ee4fa09d8788e55af0f1a9f78ff4a410fd3f6c2076bbbf4c20699bc0433b"
+    },
+    {
+      "path": "src/features/auth/permissions.ts",
+      "sha256": "cbbb2e0fe5df5168d2cb44ee488413767020531632ad3bfc3dce8673a8fec349"
+    },
+    {
+      "path": "src/features/auth/ProtectedRoute.tsx",
+      "sha256": "4edb72e27f63b8e38705669b81018e2f8346459bb9b07128222cf390b76879c6"
+    },
+    {
+      "path": "src/features/auth/RoleGuard.tsx",
+      "sha256": "bf0e01d956c18894ae3f37569e09806da11525d25c2c761545965bd5e57716de"
+    },
+    {
+      "path": "src/features/auth/SignOutButton.tsx",
+      "sha256": "d96d6afb5b98faae489fd40a8c9c0a81c0b8d1342be999c79bfb137162b633f2"
+    },
+    {
+      "path": "src/features/auth/StaffAccessContext.ts",
+      "sha256": "8feb521b2599660dfc6245d5a0b2ca217a6caf8252a36ba3341a15bf6be62b13"
+    },
+    {
+      "path": "src/lib/classNames.ts",
+      "sha256": "87ebbf55b4b8b5b717900c0820f63c7baabe20052978e2ddd98f162a22ced1d3"
+    },
+    {
+      "path": "src/lib/environment.ts",
+      "sha256": "6644193303a5b2d0a724484f19ae023075ad766a0885ce3efe32020aac49c99b"
+    },
+    {
+      "path": "src/lib/geography.ts",
+      "sha256": "9a8f0ef57ecd5d156273a6da1145e7d18a6b3e6e3d4a4820b5f2dfa432f28dc3"
+    },
+    {
+      "path": "src/lib/publicContent.ts",
+      "sha256": "c57237abacadc87e7eaa345385dfb6f08c93574ceec763bea667fb559544ebee"
+    },
+    {
+      "path": "src/lib/publicFormatting.ts",
+      "sha256": "83833fa187b4b6a4e4ad9e3657de4d19eadb466c9531ce51302cc1ca4d4287cc"
+    },
+    {
+      "path": "src/lib/routeParams.ts",
+      "sha256": "bd4ff8b531fe3191ce231e142a509bfcd4a1deca09291137aa4c8a9def171fcf"
+    },
+    {
+      "path": "src/lib/supabase.ts",
+      "sha256": "5a0d97edc5acf0232f093363ebfdd720c68ebee4854018b83245344a8e3a9da8"
+    },
+    {
+      "path": "src/types/auth.ts",
+      "sha256": "78051158a576613baabefa1872f966ec9f5034609b3c4391d986ed81084e8863"
+    },
+    {
+      "path": "src/types/publicContent.ts",
+      "sha256": "6cde7d7ae1b6ac23953bc7117aa0b8179ce21b39fa5905d3c762493d7a0d5972"
+    },
+    {
+      "path": "supabase/.temp/cli-latest",
+      "sha256": "7b869d3b91a5a44252a7ad88e94dc424bf208a19f711cc73676ae04ca1494233"
+    },
+    {
+      "path": "supabase/.temp/linked-project.json",
+      "sha256": "f2e027945774a2bff3ca9f64574aa939a4d98e3d3e39fbc3f27052096719eb71"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "1f08c130b3c0d05b253b21181dbfeab8c0d773f7f4a567fb14733a51371d5b01"
+    },
+    {
+      "path": "supabase/functions/_shared/articleImage.ts",
+      "sha256": "2a3c2496bad6aeb70ee395c54420388de3da402b380d62a7d7530fc875bc69c4"
+    },
+    {
+      "path": "supabase/functions/_shared/gatewayConfig.ts",
+      "sha256": "6f9d2803a5bd30e657ee6e3db4926b3977149b2f467db699864137c352fa4e21"
+    },
+    {
+      "path": "supabase/functions/_shared/publicationCors.ts",
+      "sha256": "ce53b768dfa3d0a7d7fc47988a460c3bc0b3c3cdc6be0a8c7c7aa4c2ac6a0de3"
+    },
+    {
+      "path": "supabase/functions/_shared/reportContract.ts",
+      "sha256": "d294cb26a4f61817399b8ca97ff632d19d959653d275c23965248bdc8d2c5bac"
+    },
+    {
+      "path": "supabase/functions/_shared/reportHandler.ts",
+      "sha256": "558ee252668cdbe0c4bb10b6ba31deb7a3406dee32b00ded4e5af219c28a01f3"
+    },
+    {
+      "path": "supabase/functions/_shared/trackingCredential.ts",
+      "sha256": "cbb3b1bd382232c31ab6f8fdbe89584cca3268327b8acaf25016c101bf3bf020"
+    },
+    {
+      "path": "supabase/functions/article-media/index.ts",
+      "sha256": "879becc3cc4683409a762ce8c82413fd0dd1ba5441395ae41d39c2e56a5ba307"
+    },
+    {
+      "path": "supabase/functions/event-media/index.ts",
+      "sha256": "0f0605d5e902ff8120d1e322daca38650f06c7c05445a81d4e96e0a6a169395c"
+    },
+    {
+      "path": "supabase/functions/public-article-cover/index.ts",
+      "sha256": "ed1b8e6977d95f3e2ae1eddf8474172626708a9d95643e99635172953d6a5fa5"
+    },
+    {
+      "path": "supabase/functions/report-gateway/.env.example",
+      "sha256": "9a3a5ff0cccd4df4889ed77003711b7600b110d80d07c2c40b0ff1f680025456"
+    },
+    {
+      "path": "supabase/functions/report-gateway/index.ts",
+      "sha256": "449fc81b0b21a76ba2c534872a251a28686ffa2d29ab761964e3cb6bb5688d6d"
+    },
+    {
+      "path": "supabase/functions/report-publication/index.ts",
+      "sha256": "5bd139e98e2aec5107a592b6d19794a7007004de2ff0e877256162a43c8f03a0"
+    },
+    {
+      "path": "supabase/functions/sos-relay/index.ts",
+      "sha256": "d36e83cd7b097d4e29440939361c5f00cf94bafdaa108abf31c0ea27d9980b3f"
+    },
+    {
+      "path": "supabase/migrations/001_rekansiaga_initial_schema.sql",
+      "sha256": "6e7db11bee992ad34ff534f71198d6fe4ab59c373b8986859e1144d1404b77fb"
+    },
+    {
+      "path": "supabase/migrations/002_regions_integrity.sql",
+      "sha256": "aa633c1078eaff167a459afa1e3f2da1b9282f636a27e66df3c1a406182fa09f"
+    },
+    {
+      "path": "supabase/migrations/20261022190000_report_status_audit.sql",
+      "sha256": "2c4b9293a39e88135e4d410730abf21ca8d3d98b3e60bd188d3b8872eb7208f2"
+    },
+    {
+      "path": "supabase/migrations/20261025204500_soft_delete_public_reports.sql",
+      "sha256": "532fa8715484cf1e7af9bbf167e0d31e584c7bddc1302fbe9f2700fc19a48620"
+    },
+    {
+      "path": "supabase/releases/dev-e-report-privacy.PROPOSED.sql",
+      "sha256": "35d88cce7c9b666d48253bc8db5204707f5dc4a1a0e8c067b5abce813063c9e8"
+    },
+    {
+      "path": "supabase/releases/dev-e-tracking-rpt-rollback.PROPOSED.sql",
+      "sha256": "cb2d3a08223545cba325daa2af8948037dfef9e5ae9f9fcd82ef83539424283f"
+    },
+    {
+      "path": "supabase/releases/dev-e-tracking-rpt.PROPOSED.sql",
+      "sha256": "ab35d7ae8a5fc1913cdb564e1c48169e1860bfdb8c6210de73c6750a60977745"
+    },
+    {
+      "path": "supabase/releases/dev-event-media-postflight.sql",
+      "sha256": "c2cecd31ad1168fd41d73dd7aa84eeab6bc2841e1803550fb248dc073db829ad"
+    },
+    {
+      "path": "supabase/releases/dev-event-media-preflight.sql",
+      "sha256": "1c5215bbbd924d1b1197848ec92b82991035be1a1fdd6c4a0d5ee63e8baf6bd0"
+    },
+    {
+      "path": "supabase/releases/dev-event-media.PROPOSED.sql",
+      "sha256": "b79eae75aa8d78da5a645b6547a07ac77936f25c54956585c37e797636f1d11f"
+    },
+    {
+      "path": "supabase/releases/dev-featured-article-postflight.sql",
+      "sha256": "cbbf0904ce2fd72950eacf497918dac776927b7772b298cfc24767338381a7af"
+    },
+    {
+      "path": "supabase/releases/dev-featured-article-preflight.sql",
+      "sha256": "6368d1aaca166a42ca3b88db659843a3cb7410177df2dff288645a6d9dfd201e"
+    },
+    {
+      "path": "supabase/releases/dev-featured-article-rollback.PROPOSED.sql",
+      "sha256": "05e4f523f977adb1ef488d8eb3ce67b668db7a661c5d3e463511475f50e2a1af"
+    },
+    {
+      "path": "supabase/releases/dev-featured-article.PROPOSED.sql",
+      "sha256": "9e8a6df0a48f8a43dd157746db178d25adea740e8b509d1eb2bd45ba4bf93393"
+    },
+    {
+      "path": "supabase/releases/dev-integrated-content-postflight.sql",
+      "sha256": "91e16ce4c7fdebe300c585600f0516562ce31bf6f2be618bd1845bc0bbb6a39d"
+    },
+    {
+      "path": "supabase/releases/dev-integrated-content-preflight.sql",
+      "sha256": "9ce55e80014c4773e7e20cab2060a7e3d49805219a2cf5bf085d4347de2372ed"
+    },
+    {
+      "path": "supabase/releases/dev-integrated-content.PROPOSED.sql",
+      "sha256": "7a63305c1e411c6b44a1e154ca6bf56df3090dd10e6b6c7fba4caa1aae07ccae"
+    },
+    {
+      "path": "supabase/releases/dev-live-admin-rollback.sql",
+      "sha256": "6e94721cd7013652f8435247e684a35aa2e884a5cb49d34fb239b5665eb7b6f1"
+    },
+    {
+      "path": "supabase/releases/dev-live-admin.sql",
+      "sha256": "34c2dd3f141bbf9455d2535508d2b7f1795c4c0674eab094ab009e6703e931ee"
+    },
+    {
+      "path": "supabase/releases/dev-location-alerts-postflight.sql",
+      "sha256": "43817df6193c11ea349ee4f6f362fc14176bb3700b9b989d15aa6b1b7b3d4764"
+    },
+    {
+      "path": "supabase/releases/dev-location-alerts-preflight.sql",
+      "sha256": "0ad9dc72c597677d0c89c48e67ed07921d2040175301cf528fdef97d7d20ed18"
+    },
+    {
+      "path": "supabase/releases/dev-location-alerts-rollback.sql",
+      "sha256": "3a83ce757c37eff6d91d5ae55014f5a1104b61f7c0ff9bba6dc77bcd7a6a776e"
+    },
+    {
+      "path": "supabase/releases/dev-location-alerts.PROPOSED.sql",
+      "sha256": "61c8774d19595c19afb67c03530337f50d6f37856ebad25999edd72290e3e04d"
+    },
+    {
+      "path": "supabase/releases/dev-public-report-map.PROPOSED.sql",
+      "sha256": "ea46484f8469e73e6abe2f16e00e0c623aee27621c760057898df38c209dbd2e"
+    },
+    {
+      "path": "supabase/releases/dev-public-report-photo-approval.PROPOSED.sql",
+      "sha256": "9f929409891a5273776843f3478d51869d218156795306a212996d9f033e0872"
+    },
+    {
+      "path": "supabase/releases/dev-report-review-correction.PROPOSED.sql",
+      "sha256": "83e845531b7e92b1d9aed65515475c74c98d78eb7c5e990b6d24f4e9ca411963"
+    },
+    {
+      "path": "supabase/releases/dev-single-tracking.PROPOSED.sql",
+      "sha256": "8aa6a9141898c3a10cf7d5caaa26d3d576bdf20eec5e723cdeb6d2c69adfa3cc"
+    },
+    {
+      "path": "supabase/releases/dev-sos-relay-postflight.sql",
+      "sha256": "e92dcc35b949667b34093987aefa9b594dda8fee5bc19f1de8d90b39f4efe429"
+    },
+    {
+      "path": "supabase/releases/dev-sos-relay-preflight.sql",
+      "sha256": "859637fc16288c5f00aa0ed10a6de04bc054d6907797e84dc36de913428757cf"
+    },
+    {
+      "path": "supabase/releases/dev-sos-relay-rollback.PROPOSED.sql",
+      "sha256": "e22ab48f819b66a523ecb6716bbc4a50df9860b6a87cdb9962874094969d975c"
+    },
+    {
+      "path": "supabase/releases/dev-sos-relay-v1.PROPOSED.sql",
+      "sha256": "d31c62853f8ead5717984c8a5381e227da072f4d5af97d03502866bee9316946"
+    },
+    {
+      "path": "package.json",
+      "sha256": "55caaac673fba842b08a3400b666be6c4b16b8ae8b2a443cb6674ff6d3041f92"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "c1aac248cab8ebb48ea0bda1031efe5cbddc9bc5e69f0f9d519d1afffa507c1c"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "c5a1b5bf3356eca777b01378711d547fa66de07f104bf571f7296fadd294ae81"
+    }
+  ],
+  "expectedPreExistingWorktreeEntriesOutsideCatalogV2": 199
+}

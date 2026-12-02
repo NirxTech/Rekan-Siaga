@@ -1,0 +1,595 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "routeChecks": [
+    {
+      "route": "/",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi/test-local-gate7",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan/00000000-0000-4000-8000-000000000002",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/peta",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/donasi",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan/00000000-0000-4000-8000-000000000002",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/darurat",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan/00000000-0000-4000-8000-000000000001",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kejadian",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/artikel",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/panduan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kontak-darurat",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/lokasi-bantuan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/audit",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/staf",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/notifikasi",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/sumber-data",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/pengaturan",
+      "width": 320,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi/test-local-gate7",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan/00000000-0000-4000-8000-000000000002",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/peta",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/donasi",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan/00000000-0000-4000-8000-000000000002",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/darurat",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan/00000000-0000-4000-8000-000000000001",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kejadian",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/artikel",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/panduan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kontak-darurat",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/lokasi-bantuan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/audit",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/staf",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/notifikasi",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/sumber-data",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/pengaturan",
+      "width": 390,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi/test-local-gate7",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan/00000000-0000-4000-8000-000000000002",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/peta",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/donasi",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan/00000000-0000-4000-8000-000000000002",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/darurat",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan/00000000-0000-4000-8000-000000000001",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kejadian",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/artikel",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/panduan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kontak-darurat",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/lokasi-bantuan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/audit",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/staf",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/notifikasi",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/sumber-data",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/pengaturan",
+      "width": 768,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/informasi/test-local-gate7",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/pemantauan/00000000-0000-4000-8000-000000000002",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/peta",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/donasi",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/panduan/00000000-0000-4000-8000-000000000002",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/darurat",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/laporan/00000000-0000-4000-8000-000000000001",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kejadian",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/artikel",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/panduan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/kontak-darurat",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/lokasi-bantuan",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/audit",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/staf",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/notifikasi",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/sumber-data",
+      "width": 1440,
+      "noPageOverflow": true
+    },
+    {
+      "route": "/admin/pengaturan",
+      "width": 1440,
+      "noPageOverflow": true
+    }
+  ],
+  "interactions": [
+    {
+      "test": "Home shows approved direction",
+      "passed": true
+    },
+    {
+      "test": "Inter loaded locally",
+      "passed": true
+    },
+    {
+      "test": "Approved master logo used",
+      "passed": true
+    },
+    {
+      "test": "Dark theme applies without reload",
+      "passed": true
+    },
+    {
+      "test": "Dialog focuses its title",
+      "passed": true
+    },
+    {
+      "test": "Tab remains inside modal",
+      "passed": true
+    },
+    {
+      "test": "Escape closes and returns focus",
+      "passed": true
+    },
+    {
+      "test": "Theme change preserves form draft",
+      "passed": true
+    },
+    {
+      "test": "Offline does not claim successful delivery",
+      "passed": true
+    },
+    {
+      "test": "Anonymous admin access requires login",
+      "passed": true
+    },
+    {
+      "test": "Form reflows at 200% text",
+      "passed": true
+    },
+    {
+      "test": "Mobile menu expands",
+      "passed": true
+    },
+    {
+      "test": "Admin mobile menu expands",
+      "passed": true
+    },
+    {
+      "test": "Article editor remains available",
+      "passed": true
+    },
+    {
+      "test": "Editor Escape follows existing close callback",
+      "passed": true
+    },
+    {
+      "test": "Insufficient role still denied",
+      "passed": true
+    }
+  ],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": [
+    "01-public-home.png",
+    "02-public-dark.png",
+    "03-admin-dashboard.png",
+    "mobile-home.png",
+    "mobile-laporan.png",
+    "mobile-admin-laporan.png",
+    "desktop-pemantauan.png",
+    "desktop-peta.png",
+    "desktop-laporan.png",
+    "desktop-admin-laporan.png",
+    "desktop-admin-artikel.png"
+  ],
+  "status": "PASS_LOCAL_ONLY",
+  "kind": "Local UI with intercepted synthetic Auth/REST/gateway; not live Supabase, CAPTCHA, SQL, or RLS acceptance",
+  "syntheticRequests": 1812,
+  "liveDatabaseWrites": 0
+}

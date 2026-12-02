@@ -1,0 +1,40 @@
+{
+  "calibration_version": "TEST-CV-04",
+  "mode": "TEST",
+  "frame_size": [
+    1080,
+    1440
+  ],
+  "setup_id": "TEST-CV-04-SELF-FRAME",
+  "calibrated_at": null,
+  "roi": [
+    480,
+    450,
+    180,
+    600
+  ],
+  "anchor_box": [
+    320,
+    545,
+    60,
+    65
+  ],
+  "anchor_template": "calibration-04-anchor.png",
+  "zero_level_y_px": 1135,
+  "known_level_y_px": 575,
+  "known_height_cm": 8.0,
+  "anchor_search_radius_px": 32,
+  "reference_base_cm": 2.0,
+  "zero_offset_cm": 1.95,
+  "reference_plane": "EXTERNAL_RULER",
+  "calibration_origin": "SELF_FRAME",
+  "maximum_anchor_shift_px": 5,
+  "minimum_anchor_match": 0.82,
+  "minimum_laplacian_variance": 25.0,
+  "minimum_edge_contrast": 8.0,
+  "minimum_peak_ratio": 2.5,
+  "minimum_median_intensity": 15,
+  "minimum_second_peak_ratio": 1.2,
+  "maximum_median_intensity": 240,
+  "maximum_clipped_fraction": 0.65
+}

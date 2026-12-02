@@ -1,0 +1,18 @@
+{
+  "repositories": [
+    {
+      "repository": "rekansiaga-web",
+      "head": "dd8e2ef4d787a2cd6307ee94117a469b9eb72070",
+      "statusPorcelain": "",
+      "clean": true
+    },
+    {
+      "repository": "rekansiaga-mobile-shared",
+      "head": "dd8e2ef4d787a2cd6307ee94117a469b9eb72070",
+      "statusPorcelain": "",
+      "clean": true
+    }
+  ],
+  "prototypeOutsideRepositories": true,
+  "backendRequestsPerformed": false
+}

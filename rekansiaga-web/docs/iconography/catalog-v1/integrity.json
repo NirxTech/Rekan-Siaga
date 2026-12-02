@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-09",
+  "scope": "Final Iconography Catalog & Visual Preview only",
+  "applicationMigrationStarted": false,
+  "checks": [
+    {
+      "repo": "rekansiaga-web",
+      "count": 413,
+      "before": "e62bbde3c1def40ea3c708bc4492ea67df890c4882af27951b8dfb6a9a0c42e4",
+      "after": "e62bbde3c1def40ea3c708bc4492ea67df890c4882af27951b8dfb6a9a0c42e4",
+      "unchanged": true,
+      "existingStatusRemoved": [],
+      "newStatusCount": 142,
+      "newStatusOnlyCatalogDocs": true
+    },
+    {
+      "repo": "rekansiaga-mobile-shared",
+      "count": 100,
+      "before": "93908fe325aa0dde0ad69274ad0274bff87bbac658148d7c2e8922b45b73ebe4",
+      "after": "93908fe325aa0dde0ad69274ad0274bff87bbac658148d7c2e8922b45b73ebe4",
+      "unchanged": true,
+      "existingStatusRemoved": [],
+      "newStatusCount": 0,
+      "newStatusOnlyCatalogDocs": true
+    }
+  ],
+  "baseline": "Existing accepted Gate 7 working tree and QA artifacts, not Git HEAD",
+  "logoSha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+  "applicationTestsRerun": false,
+  "reason": "No application source changes; generated documentation validated separately",
+  "dependenciesInstalled": false,
+  "backendWrites": 0,
+  "committed": false,
+  "deployed": false
+}

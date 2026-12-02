@@ -1,0 +1,31 @@
+{
+  "package": "@animateicons/vanilla",
+  "version": "0.2.0",
+  "purpose": "Local isolated preview only; not installed in app; no npm/lockfile changes",
+  "files": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@animateicons/vanilla@0.2.0/dist/cdn/lucide.js",
+      "local": "lucide.js",
+      "bytes": 947889,
+      "sha256": "8cf74eab9f6066d76df78d2051789029f9a99e8d62e811e720457d8cdbc83a97"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@animateicons/vanilla@0.2.0/LICENSE",
+      "local": "LICENSE",
+      "bytes": 1067,
+      "sha256": "a8716f1e7c79c0575b30f5b686ea663a4530872ea6dee668fc2a7900ee88f1ac"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@animateicons/vanilla@0.2.0/THIRD_PARTY_NOTICES.md",
+      "local": "THIRD_PARTY_NOTICES.md",
+      "bytes": 3501,
+      "sha256": "3421d187ff10ea3ef09aeba6b61eff3e65055931f48a1224d4957bb5862aa4ab"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@animateicons/vanilla@0.2.0/package.json",
+      "local": "package.json",
+      "bytes": 3155,
+      "sha256": "356e41b21bbde1db4acdb9bdacc2ef7bd33d971b9bed6b7865f33f4cf011b620"
+    }
+  ]
+}

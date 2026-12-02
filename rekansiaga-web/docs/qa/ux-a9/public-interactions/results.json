@@ -1,0 +1,89 @@
+{
+  "widths": [
+    390
+  ],
+  "routeChecks": [
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "interactions": [
+    "Home route renders useful heading",
+    "Mobile navigation opens and closes",
+    "Monitoring has six visible 44px section links and separate official data",
+    "Map route and filter render",
+    "Report form renders; submission left untouched",
+    "Tracking form renders; gateway left untouched",
+    "Information list renders"
+  ],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": []
+}

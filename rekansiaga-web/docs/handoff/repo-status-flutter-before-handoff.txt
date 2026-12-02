@@ -1,0 +1,126 @@
+﻿ M AGENTS.md
+ M android/app/src/main/AndroidManifest.xml
+ M android/app/src/main/res/drawable-hdpi/android12splash.png
+ M android/app/src/main/res/drawable-hdpi/ic_launcher_foreground.png
+ M android/app/src/main/res/drawable-hdpi/splash.png
+ M android/app/src/main/res/drawable-mdpi/android12splash.png
+ M android/app/src/main/res/drawable-mdpi/ic_launcher_foreground.png
+ M android/app/src/main/res/drawable-mdpi/splash.png
+ M android/app/src/main/res/drawable-night-hdpi/android12splash.png
+ M android/app/src/main/res/drawable-night-hdpi/splash.png
+ M android/app/src/main/res/drawable-night-mdpi/android12splash.png
+ M android/app/src/main/res/drawable-night-mdpi/splash.png
+ M android/app/src/main/res/drawable-night-v21/background.png
+ M android/app/src/main/res/drawable-night-xhdpi/android12splash.png
+ M android/app/src/main/res/drawable-night-xhdpi/splash.png
+ M android/app/src/main/res/drawable-night-xxhdpi/android12splash.png
+ M android/app/src/main/res/drawable-night-xxhdpi/splash.png
+ M android/app/src/main/res/drawable-night-xxxhdpi/android12splash.png
+ M android/app/src/main/res/drawable-night-xxxhdpi/splash.png
+ M android/app/src/main/res/drawable-night/background.png
+ M android/app/src/main/res/drawable-v21/background.png
+ M android/app/src/main/res/drawable-xhdpi/android12splash.png
+ M android/app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png
+ M android/app/src/main/res/drawable-xhdpi/splash.png
+ M android/app/src/main/res/drawable-xxhdpi/android12splash.png
+ M android/app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png
+ M android/app/src/main/res/drawable-xxhdpi/splash.png
+ M android/app/src/main/res/drawable-xxxhdpi/android12splash.png
+ M android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
+ M android/app/src/main/res/drawable-xxxhdpi/splash.png
+ M android/app/src/main/res/drawable/background.png
+ M android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+ M android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+ M android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+ M android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+ M android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+ M android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+ M android/app/src/main/res/values-night-v31/styles.xml
+ M android/app/src/main/res/values-v31/styles.xml
+ M android/app/src/main/res/values/colors.xml
+ M assets/images/Logo.png
+ M lib/core/accessibility/accessibility_settings.dart
+ M lib/core/routing/app_router.dart
+ M lib/core/theme/app_theme.dart
+ M lib/features/auth/presentation/pages/login_page.dart
+ M lib/features/auth/presentation/pages/profile_page.dart
+ M lib/features/content/data/article_repository.dart
+ M lib/features/content/presentation/article_cover.dart
+ M lib/features/content/presentation/article_detail_page.dart
+ M lib/features/dashboard/presentation/pages/dashboard_page.dart
+ M lib/features/public/presentation/pages/ceklis_tas_siaga_page.dart
+ M lib/features/public/presentation/pages/detail_panduan_page.dart
+ M lib/features/public/presentation/pages/panduan_siaga_page.dart
+ M lib/features/public/presentation/pages/pemantauan_page.dart
+ M lib/features/public/presentation/pages/peta_bencana_page.dart
+ M lib/features/public/presentation/pages/public_donation_page.dart
+ M lib/features/public/presentation/pages/public_home_page.dart
+ M lib/features/public/presentation/pages/public_information_page.dart
+ M lib/features/public/presentation/pages/public_main_page.dart
+ M lib/features/public/presentation/pages/public_map_page.dart
+ M lib/features/public/presentation/pages/semua_panduan_page.dart
+ M lib/features/public/presentation/pages/sos_page.dart
+ M lib/features/reports/data/region_repository.dart
+ M lib/features/reports/data/repositories/report_submission_repository_impl.dart
+ M lib/features/reports/domain/entities/report_submission.dart
+ M lib/features/reports/domain/entities/submitted_report.dart
+ M lib/features/reports/domain/usecases/submit_report_usecase.dart
+ M lib/features/reports/presentation/pages/my_reports_page.dart
+ M lib/features/reports/presentation/pages/submit_report_page.dart
+ M lib/features/reports/presentation/providers/submit_report_provider.dart
+ M lib/main.dart
+ M pubspec.lock
+ M pubspec.yaml
+ M test/features/admin_review/report_detail_page_test.dart
+ M test/features/dashboard/dashboard_page_test.dart
+ M test/features/public/ceklis_tas_siaga_page_test.dart
+ M test/features/public/semua_panduan_page_test.dart
+ M test/features/reports/submit_report_page_test.dart
+ M test/widget_test.dart
+?? assets/icons/Building2.svg
+?? assets/icons/Flame.svg
+?? assets/icons/Tornado.svg
+?? assets/icons/TriangleAlert.svg
+?? assets/icons/licenses/CUSTOM-SVG-LICENSE-PROPOSAL.txt
+?? assets/icons/licenses/Lucide-LICENSE.txt
+?? assets/icons/licenses/README.txt
+?? assets/icons/rs-debris-flow.svg
+?? assets/icons/rs-earthquake.svg
+?? assets/icons/rs-flood.svg
+?? assets/icons/rs-landslide.svg
+?? assets/icons/rs-tsunami.svg
+?? assets/icons/rs-volcano.svg
+?? assets/images/android_launcher_foreground.png
+?? assets/images/android_launcher_icon.png
+?? assets/images/logo-mobile.png
+?? config/flutter.env.example
+?? docs/qa/ACCESSIBILITY-USABILITY-PREFLIGHT.md
+?? docs/qa/ANDROID-LAUNCHER-ICON-REPORT.md
+?? docs/qa/ANDROID-RUNTIME-DEVICE-QA.md
+?? docs/qa/FINAL-QUALITY-STATUS.md
+?? docs/qa/FLUTTER-ENVIRONMENT-SETUP.md
+?? docs/qa/FLUTTER-QA-REMEDIATION-REPORT.md
+?? docs/qa/FLUTTER-VALIDATION-CROSS-PLATFORM-QA.md
+?? docs/qa/GATE-7-VISUAL-CORRECTION.md
+?? lib/core/config/environment_values.dart
+?? lib/features/official_data/data/official_data_repository.dart
+?? lib/features/official_data/presentation/providers/official_data_provider.dart
+?? lib/features/public/presentation/widgets/disaster_category_icon.dart
+?? lib/features/reports/data/gateway_report_receipt.dart
+?? lib/features/reports/data/report_tracking.dart
+?? lib/features/reports/presentation/widgets/turnstile_challenge.dart
+?? lib/features/sentinel/data/sentinel_case_service.dart
+?? lib/features/sentinel/presentation/pages/sentinel_monitoring_page.dart
+?? lib/features/vision/presentation/rekanvision_capture_lab_page.dart
+?? test/core/accessibility_settings_test.dart
+?? test/core/environment_values_test.dart
+?? test/features/official_data/official_data_repository_test.dart
+?? test/features/public/public_information_pagination_test.dart
+?? test/features/reports/gateway_report_receipt_test.dart
+?? test/features/reports/region_repository_test.dart
+?? test/features/reports/report_tracking_test.dart
+?? tmp/appdata/.dart-tool/CLIENT_ID
+?? tmp/appdata/.dart-tool/dart-flutter-telemetry-dismissed-surveys.json
+?? tmp/appdata/.dart-tool/dart-flutter-telemetry-session.json
+?? tmp/appdata/.dart-tool/dart-flutter-telemetry.config
+?? tmp/appdata/.flutter_tool_state

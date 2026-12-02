@@ -1,0 +1,30 @@
+{
+  "mode": "TEST",
+  "algorithm_version": "P3-R5.0",
+  "source": "LOCAL_IMAGE",
+  "image_name": "measurement_01.jpeg",
+  "calibration_version": "TEST-PAIR-REF-01",
+  "quality": "INVALID_CALIBRATION",
+  "quality_reasons": [
+    "MARKER_MISSING_OR_OCCLUDED",
+    "RULER_OUTSIDE_WATER_PLANE"
+  ],
+  "surface_y_px": null,
+  "estimated_height_cm": null,
+  "candidate_surface_y_px": null,
+  "diagnostic_surface_y_px": 1161,
+  "candidate_height_cm": null,
+  "candidate_ruler_level_cm": null,
+  "metrics": {
+    "laplacian_variance": 359.977,
+    "anchor_match": 0.3873,
+    "anchor_shift_px": 32.76,
+    "median_intensity": 77.0,
+    "clipped_fraction": 0.0155,
+    "waterline_edge_contrast": 10.581,
+    "waterline_peak_ratio": 10.581,
+    "second_peak_ratio": 1.286,
+    "spatial_support": 2
+  },
+  "public_alert_eligible": false
+}

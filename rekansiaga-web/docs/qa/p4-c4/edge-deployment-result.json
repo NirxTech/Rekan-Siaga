@@ -1,0 +1,36 @@
+{
+  "report": "REKANSIAGA_P4_SENTINEL_EDGE_DEPLOYMENT",
+  "project": "rekansiaga-dev",
+  "project_ref": "uiuiouosblyuqgnvfpeh",
+  "function": "sentinel-device-ingest",
+  "source": {
+    "entry_sha256": "6FDBFED37A2D0E4CE46C4C18411CE241B18502A86D809A04F8F503FC34A6011B",
+    "handler_sha256": "6930935277513427677B13FF82F785B19FFE3BAB9E5078556E0AA7BA37044D24",
+    "hash_verification": "PASS"
+  },
+  "secret_flag_update": {
+    "name": "SENTINEL_DEVICE_INGEST_ENABLED",
+    "required_state": "false",
+    "status": "SUCCESS",
+    "updated_secret_count": 1
+  },
+  "deployment": {
+    "status": "SUCCESS",
+    "function_status": "ACTIVE",
+    "version": 5,
+    "verify_jwt": false,
+    "updated_at": "2026-12-01T09:25:05.123Z"
+  },
+  "disabled_state_verification": {
+    "request": "empty unauthenticated POST",
+    "http_status": 503,
+    "response": {
+      "error": {
+        "code": "SERVICE_NOT_READY"
+      }
+    },
+    "status": "PASS",
+    "database_rpc_reached": false,
+    "test_record_written": false
+  }
+}

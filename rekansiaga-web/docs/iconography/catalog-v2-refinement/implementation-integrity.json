@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-10",
+  "status": "PASS_REACT_ICONOGRAPHY_IMPLEMENTATION_SCOPE",
+  "changedPresentationFiles": [
+    "src/features/maps/PublicMap.tsx",
+    "src/features/maps/MapScaffold.tsx",
+    "src/pages/public/GuidePage.tsx",
+    "src/pages/admin/AdminDashboardPage.tsx",
+    "src/components/ui/Alert.tsx",
+    "src/features/articles/FeaturedArticle.tsx",
+    "src/styles/public.css",
+    "src/assets/disaster-icons/Building2.svg",
+    "src/assets/disaster-icons/Flame.svg",
+    "src/assets/disaster-icons/LICENSES.md",
+    "src/assets/disaster-icons/Tornado.svg",
+    "src/assets/disaster-icons/TriangleAlert.svg",
+    "src/assets/disaster-icons/rs-debris-flow.svg",
+    "src/assets/disaster-icons/rs-earthquake.svg",
+    "src/assets/disaster-icons/rs-flood.svg",
+    "src/assets/disaster-icons/rs-landslide.svg",
+    "src/assets/disaster-icons/rs-tsunami.svg",
+    "src/assets/disaster-icons/rs-volcano.svg",
+    "src/features/disasters/disasterIconData.ts",
+    "src/features/disasters/disasterIcons.tsx"
+  ],
+  "protectedFilesUnchanged": 80,
+  "protectedAreas": [
+    "auth, content/services, routes/API types, Supabase, package manifest and lockfile"
+  ],
+  "approvedSvgGeometryChecks": [
+    {
+      "key": "rs-earthquake",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "7c7143a625481bf5089c58c8bbd35fb3977f3718ac3463ff1b7bb825e2592051"
+    },
+    {
+      "key": "rs-tsunami",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "8e8829999c6cb682839597fe492536b95aff6f324f16ce9c526fea8db362c169"
+    },
+    {
+      "key": "rs-flood",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "8a64a2ddd08978e3af582c1e91227a3d7b15412b60489f67858241bb5ccb0d13"
+    },
+    {
+      "key": "rs-debris-flow",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "e9ec080464da22cb3de2a7e6209ea86fddaae3e4889bc3151080d14215105065"
+    },
+    {
+      "key": "rs-landslide",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "a33c7e3815627d7a06998f4af4bf322917db2568b5bedf59faab2368a133668a"
+    },
+    {
+      "key": "rs-volcano",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "bb1dbffaf77501d3c355082bcdfbbdad0dfcdb62efc4610c50e60f040f33fc68"
+    },
+    {
+      "key": "Flame",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "be62cc9ad83bbf1ddb9a969616301ef17fb32aa813d3020c0ec9b303e3df400c"
+    },
+    {
+      "key": "Tornado",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "a4e843331471c5f3ced6a9c738060542c92b46985dfaa4c83c596b1881a41b24"
+    },
+    {
+      "key": "TriangleAlert",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "2e7bd684d26301ee1f0d28bec84c5bb84fed2e6ab17d087e72345bfbf36e7a7f"
+    },
+    {
+      "key": "Building2",
+      "approvedCatalogGeometryIdentical": true,
+      "sha256": "0f4f3e121d780fabb53868d2818b0004b0d19ade636b3438729ee8fc109b9ee9"
+    }
+  ],
+  "sourceFilesAddedForReact": 13,
+  "existingSourceFilesChangedForReact": 7,
+  "currentWorkingTreeEntriesOutsideRefinementDocs": 216,
+  "flutterFingerprintUnchanged": true,
+  "logoSha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+  "logoCopiesIdentical": true,
+  "dependenciesInstalled": false,
+  "backendWrites": 0,
+  "commit": false,
+  "deployment": false,
+  "lint": "PASS",
+  "build": "PASS",
+  "mainChunkWarning": "617.55 kB; same-toolchain exact pre-change measurement unavailable",
+  "addedIconChunkGzipBytes": 1844
+}

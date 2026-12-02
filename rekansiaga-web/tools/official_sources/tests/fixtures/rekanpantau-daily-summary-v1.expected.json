@@ -1,0 +1,206 @@
+{
+    "snapshotAt":  "2030-02-01T00:30:00.000Z",
+    "areas":  [
+                  {
+                      "areaId":  "10000000-0000-4000-8000-000000000001",
+                      "regionId":  "20000000-0000-4000-8000-000000000001",
+                      "label":  "Rumah Padang",
+                      "regionCode":  "13.71.03.1003",
+                      "regionName":  "Ujung Gurun, Padang Barat",
+                      "locationOrigin":  "DEVICE",
+                      "checkedAt":  "2030-02-01T00:30:00.000Z",
+                      "sections":  [
+                                       {
+                                           "category":  "forecast",
+                                           "text":  "Prakiraan BMKG tersedia untuk Ujung Gurun, Padang Barat, Kota Padang: 1 waktu prakiraan; Hujan Ringan, suhu 27°C.",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://data.bmkg.go.id/prakiraan-cuaca/",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "BMKG"
+                                       },
+                                       {
+                                           "category":  "official_alert",
+                                           "text":  "Feed CAP berhasil dibaca; tidak ada peringatan aktif yang cocok langsung pada snapshot ini. Ketiadaan peringatan bukan pernyataan wilayah aman.",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://www.bmkg.go.id/alerts/nowcast/id",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "BMKG CAP"
+                                       },
+                                       {
+                                           "category":  "regional_cap",
+                                           "text":  "Peringatan Sumatera Barat (konteks regional; message sumbar-cap-1).",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://www.bmkg.go.id/alerts/nowcast/id",
+                                           "messageIds":  [
+                                                              "BMKG_CAP:sumbar-cap-1"
+                                                          ],
+                                           "source":  "BMKG CAP"
+                                       },
+                                       {
+                                           "category":  "earthquake",
+                                           "text":  "Feed gempa regional mengembalikan 1 item dalam cakupan Sumatera Barat. M 5.1 50 km barat daya Padang pada 01/02/2030 07:10 WIB. Ini konteks episentrum, bukan bukti dampak lokal.",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://data.bmkg.go.id/gempabumi/",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "BMKG"
+                                       },
+                                       {
+                                           "category":  "published_event",
+                                           "text":  "Feed kejadian terbit tidak mengembalikan item untuk wilayah ini; daftar kosong bukan bukti bahwa bencana tidak terjadi.",
+                                           "sourceStatus":  "empty",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://uiuiouosblyuqgnvfpeh.supabase.co/rest/v1/rpc/public_event_feed_v1",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "public_event_feed_v1"
+                                       }
+                                   ]
+                  },
+                  {
+                      "areaId":  "10000000-0000-4000-8000-000000000002",
+                      "regionId":  "20000000-0000-4000-8000-000000000002",
+                      "label":  "Keluarga Agam",
+                      "regionCode":  "13.06",
+                      "regionName":  "Kabupaten Agam",
+                      "locationOrigin":  "SAVED_AREA",
+                      "checkedAt":  "2030-02-01T00:30:00.000Z",
+                      "sections":  [
+                                       {
+                                           "category":  "forecast",
+                                           "text":  "Prakiraan spesifik untuk Kabupaten Agam belum tersedia pada tingkat wilayah yang dipilih. Pilih desa/nagari yang memiliki pemetaan ADM4 untuk melihat prakiraan yang sesuai.",
+                                           "sourceStatus":  "not_covered",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://data.bmkg.go.id/prakiraan-cuaca/",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "BMKG"
+                                       },
+                                       {
+                                           "category":  "official_alert",
+                                           "text":  "Peringatan Kabupaten Agam (severity Severe; urgency Immediate; certainty Observed; cocok langsung).",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://www.bmkg.go.id/alerts/nowcast/id",
+                                           "messageIds":  [
+                                                              "BMKG_CAP:agam-cap-1"
+                                                          ],
+                                           "source":  "BMKG CAP"
+                                       },
+                                       {
+                                           "category":  "regional_cap",
+                                           "text":  "Peringatan Sumatera Barat (konteks regional; message sumbar-cap-1).",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://www.bmkg.go.id/alerts/nowcast/id",
+                                           "messageIds":  [
+                                                              "BMKG_CAP:sumbar-cap-1"
+                                                          ],
+                                           "source":  "BMKG CAP"
+                                       },
+                                       {
+                                           "category":  "earthquake",
+                                           "text":  "Feed gempa regional mengembalikan 1 item dalam cakupan Sumatera Barat. M 5.1 50 km barat daya Padang pada 01/02/2030 07:10 WIB. Ini konteks episentrum, bukan bukti dampak lokal.",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://data.bmkg.go.id/gempabumi/",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "BMKG"
+                                       },
+                                       {
+                                           "category":  "published_event",
+                                           "text":  "Feed kejadian terbit mengembalikan 1 item untuk wilayah ini: Banjir Agam (Kabupaten Agam; staff_verified).",
+                                           "sourceStatus":  "available",
+                                           "freshness":  "fresh",
+                                           "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                           "sourceUrl":  "https://uiuiouosblyuqgnvfpeh.supabase.co/rest/v1/rpc/public_event_feed_v1",
+                                           "messageIds":  [
+
+                                                          ],
+                                           "source":  "public_event_feed_v1"
+                                       }
+                                   ]
+                  }
+              ],
+    "regional":  {
+                     "checkedAt":  "2030-02-01T00:30:00.000Z",
+                     "sections":  [
+                                      {
+                                          "category":  "forecast",
+                                          "text":  "Prakiraan BMKG dengan cakupan ADM4 persis tersedia untuk 1 dari 2 wilayah pada snapshot. Ini bukan cakupan seluruh provinsi.",
+                                          "sourceStatus":  "partial",
+                                          "freshness":  "fresh",
+                                          "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                          "sourceUrl":  "https://data.bmkg.go.id/prakiraan-cuaca/",
+                                          "messageIds":  [
+
+                                                         ],
+                                          "source":  "BMKG"
+                                      },
+                                      {
+                                          "category":  "official_alert",
+                                          "text":  "Peringatan Kabupaten Agam (message BMKG_CAP:agam-cap-1; DIRECT_MATCH; terpantau pada Kabupaten Agam). Peringatan Sumatera Barat (message BMKG_CAP:sumbar-cap-1; REGIONAL_CONTEXT; terpantau pada Kabupaten Agam, Ujung Gurun, Padang Barat).",
+                                          "sourceStatus":  "available",
+                                          "freshness":  "fresh",
+                                          "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                          "sourceUrl":  "https://www.bmkg.go.id/alerts/nowcast/id",
+                                          "messageIds":  [
+                                                             "BMKG_CAP:agam-cap-1",
+                                                             "BMKG_CAP:sumbar-cap-1"
+                                                         ],
+                                          "source":  "BMKG CAP"
+                                      },
+                                      {
+                                          "category":  "earthquake",
+                                          "text":  "Feed mengembalikan 1 gempa dalam cakupan regional: M 5.1 50 km barat daya Padang pada 01/02/2030 07:10 WIB. Konteks episentrum, bukan bukti dampak lokal.",
+                                          "sourceStatus":  "available",
+                                          "freshness":  "fresh",
+                                          "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                          "sourceUrl":  "https://data.bmkg.go.id/gempabumi/",
+                                          "messageIds":  [
+
+                                                         ],
+                                          "source":  "BMKG"
+                                      },
+                                      {
+                                          "category":  "published_event",
+                                          "text":  "Feed kejadian terbit mengembalikan 1 item pada wilayah pantauan: Banjir Agam (Kabupaten Agam; staff_verified).",
+                                          "sourceStatus":  "available",
+                                          "freshness":  "fresh",
+                                          "checkedAt":  "2030-02-01T00:30:00.000Z",
+                                          "sourceUrl":  "https://uiuiouosblyuqgnvfpeh.supabase.co/rest/v1/rpc/public_event_feed_v1",
+                                          "messageIds":  [
+
+                                                         ],
+                                          "source":  "public_event_feed_v1"
+                                      }
+                                  ],
+                     "limitations":  [
+                                         "Ringkasan ini hanya mencakup wilayah pantauan yang ada pada snapshot, bukan sensus seluruh Sumatera Barat.",
+                                         "Prakiraan BMKG hanya dipakai untuk kode ADM4 yang cocok persis; satu desa/nagari tidak mewakili seluruh kabupaten/kota.",
+                                         "Gempa disajikan sebagai konteks episentrum regional, bukan dampak lokal."
+                                     ]
+                 }
+}

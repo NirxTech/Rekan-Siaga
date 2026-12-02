@@ -1,0 +1,21 @@
+[
+  {
+    "p4_c4_historical_quality": {
+      "report": "REKANSIAGA_P4_C4_HISTORICAL_QUALITY_READONLY",
+      "checked_at": "2026-12-01T09:08:16.079807+00:00",
+      "legacy_invalid_rows": 0,
+      "project_ref_expected": "uiuiouosblyuqgnvfpeh",
+      "quality_distribution": {
+        "UNKNOWN": 2
+      },
+      "historical_valid_test_rows": 0,
+      "migration_zero_history_path": {
+        "requires_legacy_invalid_zero": true,
+        "requires_historical_valid_test_zero": true
+      },
+      "rejected_rows_with_accepted_measurement": 0,
+      "historical_valid_test_verifiable_calibration": 0,
+      "historical_valid_test_unverifiable_calibration": 0
+    }
+  }
+]

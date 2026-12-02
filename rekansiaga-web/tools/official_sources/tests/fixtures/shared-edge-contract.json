@@ -1,0 +1,89 @@
+{
+  "forecast": {
+    "dataset": "forecast",
+    "source": "BMKG",
+    "sourceUrl": "https://data.bmkg.go.id/prakiraan-cuaca/",
+    "fetchedAt": "2099-01-01T00:10:00Z",
+    "issuedAt": "2099-01-01T00:00:00Z",
+    "freshness": "fresh",
+    "location": {
+      "village": "Kuranji",
+      "district": "Kuranji",
+      "regency": "Kota Padang",
+      "province": "Sumatera Barat",
+      "adm4": "13.71.09.1007",
+      "timezone": "WIB"
+    },
+    "forecasts": [{
+      "time": "2099-01-01T03:00:00Z",
+      "localTime": "10:00",
+      "temperatureC": 27,
+      "humidityPercent": 82,
+      "description": "Hujan ringan",
+      "windSpeedKmh": 8,
+      "windDirection": "Barat",
+      "cloudPercent": 70,
+      "visibility": "Baik"
+    }]
+  },
+  "earthquakes": {
+    "dataset": "earthquakes",
+    "source": "BMKG",
+    "sourceUrl": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+    "fetchedAt": "2099-01-01T00:10:00Z",
+    "freshness": "fresh",
+    "earthquakes": [{
+      "id": "synthetic-quake-1",
+      "occurredAt": "2099-01-01T00:00:00Z",
+      "magnitude": 5.2,
+      "depth": "10 km",
+      "latitude": -0.95,
+      "longitude": 100.35,
+      "area": "Contoh nasional sintetis",
+      "officialStatement": "Contoh pernyataan sumber sintetis",
+      "felt": null,
+      "shakemapUrl": null
+    }]
+  },
+  "weatherAlerts": {
+    "dataset": "weather_alerts",
+    "source": "BMKG",
+    "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id",
+    "fetchedAt": "2099-01-01T00:10:00Z",
+    "freshness": "fresh",
+    "listedCount": 1,
+    "omittedCount": 0,
+    "alerts": [{
+      "id": "synthetic-cap-1",
+      "title": "Contoh CAP sintetis",
+      "description": "Contoh untuk pengujian kontrak.",
+      "sourceUpdatedAt": "2099-01-01T00:00:00Z",
+      "detailUrl": "https://www.bmkg.go.id/alerts/nowcast/id/synthetic.xml",
+      "cap": {
+        "dataset": "weather_alert_detail",
+        "source": "BMKG",
+        "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/synthetic.xml",
+        "fetchedAt": "2099-01-01T00:10:00Z",
+        "freshness": "fresh",
+        "id": "synthetic-cap-1",
+        "references": null,
+        "sent": "2099-01-01T00:00:00Z",
+        "status": "Actual",
+        "messageType": "Alert",
+        "scope": "Public",
+        "test": false,
+        "lifecycle": "active",
+        "senderName": "BMKG",
+        "event": "Contoh cuaca",
+        "headline": "Contoh CAP sintetis",
+        "description": "Contoh untuk pengujian kontrak.",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "effective": "2099-01-01T00:00:00Z",
+        "expires": "2099-01-03T00:00:00Z",
+        "areas": [{"description": "Kota Padang", "polygon": [], "geocode": [{"name": "ADM2", "value": "13.71"}]}]
+      }
+    }]
+  }
+}

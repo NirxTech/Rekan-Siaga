@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-09",
+  "status": "CATALOG_READY_FOR_OWNER_REVIEW_NOT_MIGRATED",
+  "auditReused": true,
+  "uiForms": 72,
+  "customSvg": 6,
+  "categoryAndReliefEntries": 11,
+  "reactMappingRows": 97,
+  "mappingDecisions": {
+    "PERTAHANKAN": 77,
+    "PERBAIKI_PEMETAAN": 1,
+    "TUNDA_LEGACY": 5,
+    "KURANGI": 1,
+    "GANTI_PEMAKAIAN": 6,
+    "GANTI": 7
+  },
+  "provenanceRows": 78,
+  "sourceCodeChanged": false,
+  "dependenciesInstalled": false,
+  "committed": false,
+  "deployed": false,
+  "customLicense": "Original assets; MIT proposal pending owner approval; logo and reference photos excluded",
+  "mobileP0": "OPEN: static Aman 68%, Risiko rendah and zona aman; block public use until corrected and verified"
+}

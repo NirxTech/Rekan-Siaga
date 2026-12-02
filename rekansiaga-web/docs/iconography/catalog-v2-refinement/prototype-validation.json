@@ -1,0 +1,991 @@
+{
+  "kind": "Documentation-only catalog and static HTML previews",
+  "status": "PASS_REFINEMENT_PROTOTYPES_AND_MOTION",
+  "checks": [
+    {
+      "tableFilter": true,
+      "initialRows": 3,
+      "filteredRows": 1
+    },
+    {
+      "actualAnimateIcons": true,
+      "noHover": true,
+      "movingFrameChanged": true,
+      "confirmedOnlyAfterProcess": true,
+      "normalMetrics": {
+        "starts": 2,
+        "suppressed": 0,
+        "confirmations": 1,
+        "networkRequests": 0
+      },
+      "reducedMotion": {
+        "metrics": {
+          "starts": 2,
+          "suppressed": 2,
+          "confirmations": 2,
+          "networkRequests": 0
+        },
+        "animations": 0,
+        "busy": "false",
+        "staticRefresh": true,
+        "staticCheck": true
+      },
+      "panel": true
+    },
+    {
+      "manualReducedMotion": true
+    },
+    {
+      "categoryContrast": [
+        {
+          "theme": "light",
+          "token": "--map-earthquake",
+          "background": "surface",
+          "ratio": 7.104892978519159
+        },
+        {
+          "theme": "light",
+          "token": "--map-earthquake",
+          "background": "canvas",
+          "ratio": 6.727836170563219
+        },
+        {
+          "theme": "light",
+          "token": "--map-other",
+          "background": "surface",
+          "ratio": 10.35474573184942
+        },
+        {
+          "theme": "light",
+          "token": "--map-other",
+          "background": "canvas",
+          "ratio": 9.805219175340993
+        },
+        {
+          "theme": "light",
+          "token": "--map-flood",
+          "background": "surface",
+          "ratio": 6.701618401398807
+        },
+        {
+          "theme": "light",
+          "token": "--map-flood",
+          "background": "canvas",
+          "ratio": 6.345963383060038
+        },
+        {
+          "theme": "light",
+          "token": "--map-landslide",
+          "background": "surface",
+          "ratio": 8.670952254632683
+        },
+        {
+          "theme": "light",
+          "token": "--map-landslide",
+          "background": "canvas",
+          "ratio": 8.210784650566731
+        },
+        {
+          "theme": "light",
+          "token": "--map-volcano",
+          "background": "surface",
+          "ratio": 7.88482877584797
+        },
+        {
+          "theme": "light",
+          "token": "--map-volcano",
+          "background": "canvas",
+          "ratio": 7.466380760024369
+        },
+        {
+          "theme": "light",
+          "token": "--map-fire",
+          "background": "surface",
+          "ratio": 7.3070519776298735
+        },
+        {
+          "theme": "light",
+          "token": "--map-fire",
+          "background": "canvas",
+          "ratio": 6.919266587676328
+        },
+        {
+          "theme": "light",
+          "token": "--map-help",
+          "background": "surface",
+          "ratio": 10.35474573184942
+        },
+        {
+          "theme": "light",
+          "token": "--map-help",
+          "background": "canvas",
+          "ratio": 9.805219175340993
+        },
+        {
+          "theme": "dark",
+          "token": "--map-earthquake",
+          "background": "surface",
+          "ratio": 8.036530519807481
+        },
+        {
+          "theme": "dark",
+          "token": "--map-earthquake",
+          "background": "canvas",
+          "ratio": 9.299036481953049
+        },
+        {
+          "theme": "dark",
+          "token": "--map-other",
+          "background": "surface",
+          "ratio": 9.992965661104414
+        },
+        {
+          "theme": "dark",
+          "token": "--map-other",
+          "background": "canvas",
+          "ratio": 11.562819554593077
+        },
+        {
+          "theme": "dark",
+          "token": "--map-flood",
+          "background": "surface",
+          "ratio": 8.227574676162646
+        },
+        {
+          "theme": "dark",
+          "token": "--map-flood",
+          "background": "canvas",
+          "ratio": 9.52009289121225
+        },
+        {
+          "theme": "dark",
+          "token": "--map-landslide",
+          "background": "surface",
+          "ratio": 9.15035701310339
+        },
+        {
+          "theme": "dark",
+          "token": "--map-landslide",
+          "background": "canvas",
+          "ratio": 10.587840546119361
+        },
+        {
+          "theme": "dark",
+          "token": "--map-volcano",
+          "background": "surface",
+          "ratio": 8.181096495627832
+        },
+        {
+          "theme": "dark",
+          "token": "--map-volcano",
+          "background": "canvas",
+          "ratio": 9.466313179265308
+        },
+        {
+          "theme": "dark",
+          "token": "--map-fire",
+          "background": "surface",
+          "ratio": 8.797583928146835
+        },
+        {
+          "theme": "dark",
+          "token": "--map-fire",
+          "background": "canvas",
+          "ratio": 10.179648257322986
+        },
+        {
+          "theme": "dark",
+          "token": "--map-help",
+          "background": "surface",
+          "ratio": 9.992965661104414
+        },
+        {
+          "theme": "dark",
+          "token": "--map-help",
+          "background": "canvas",
+          "ratio": 11.562819554593077
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "20-public-home-before.png",
+    "20-public-home-after.png",
+    "21-public-monitoring-before.png",
+    "21-public-monitoring-after.png",
+    "22-public-map-before.png",
+    "22-public-map-after.png",
+    "23-public-report-before.png",
+    "23-public-report-after.png",
+    "24-public-notification-before.png",
+    "24-public-notification-after.png",
+    "25-admin-dashboard-before.png",
+    "25-admin-dashboard-after.png",
+    "26-admin-table-before.png",
+    "26-admin-table-after.png",
+    "27-admin-review-before.png",
+    "27-admin-review-after.png",
+    "28-admin-dialog-before.png",
+    "28-admin-dialog-after.png",
+    "29-android-home-before.png",
+    "29-android-home-after.png",
+    "30-android-map-before.png",
+    "30-android-map-after.png",
+    "31-android-report-before.png",
+    "31-android-report-after.png",
+    "32-public-report-mobile-before.png",
+    "32-public-report-mobile-after.png",
+    "33-admin-table-mobile-before.png",
+    "33-admin-table-mobile-after.png",
+    "34-public-map-dark-before.png",
+    "34-public-map-dark-after.png",
+    "35-admin-table-dark-before.png",
+    "35-admin-table-dark-after.png",
+    "36-android-map-dark-before.png",
+    "36-android-map-dark-after.png",
+    "37-motion-running.png",
+    "38-motion-confirmed.png",
+    "39-motion-reduced.png"
+  ],
+  "externalRequestsBlocked": 0,
+  "missingAssets": [],
+  "browserErrors": [],
+  "pairs": [
+    {
+      "id": "20-public-home",
+      "file": "public.html",
+      "route": "beranda",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Informasi jelas.Langkah lebih siap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        },
+        {
+          "version": "after",
+          "heading": "Informasi jelas.Langkah lebih siap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21-public-monitoring",
+      "file": "public.html",
+      "route": "pemantauan",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Pemantauan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        },
+        {
+          "version": "after",
+          "heading": "Pemantauan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22-public-map",
+      "file": "public.html",
+      "route": "peta",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#Waves",
+            "#Mountain",
+            "#Wind"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#rs-flood",
+            "#rs-earthquake",
+            "#rs-landslide"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "23-public-report",
+      "file": "public.html",
+      "route": "laporan",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "24-public-notification",
+      "file": "public.html",
+      "route": "beranda",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Informasi jelas.Langkah lebih siap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        },
+        {
+          "version": "after",
+          "heading": "Informasi jelas.Langkah lebih siap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B",
+            "Tanah longsor — Wilayah contoh C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25-admin-dashboard",
+      "file": "admin.html",
+      "route": "dashboard",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Dashboard",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [
+            "3 entri contoh",
+            "3 entri contoh",
+            "3 entri contoh"
+          ],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Dashboard",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [
+            "3 entri contoh",
+            "3 entri contoh",
+            "3 entri contoh"
+          ],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "26-admin-table",
+      "file": "admin.html",
+      "route": "laporan",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "27-admin-review",
+      "file": "admin.html",
+      "route": "laporan-CONTOH-R01",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Detail laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Detail laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "28-admin-dialog",
+      "file": "admin.html",
+      "route": "laporan-CONTOH-R01",
+      "width": 1440,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Detail laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Detail laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "29-android-home",
+      "file": "android.html",
+      "route": "beranda",
+      "width": 768,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Halo, mari bersiap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B"
+          ]
+        },
+        {
+          "version": "after",
+          "heading": "Halo, mari bersiap.",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": [
+            "Banjir — Wilayah contoh A",
+            "Gempa bumi — Wilayah contoh B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30-android-map",
+      "file": "android.html",
+      "route": "peta",
+      "width": 768,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#Waves",
+            "#Mountain",
+            "#Wind"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#rs-flood",
+            "#rs-earthquake",
+            "#rs-landslide"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "31-android-report",
+      "file": "android.html",
+      "route": "laporan",
+      "width": 768,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "32-public-report-mobile",
+      "file": "public.html",
+      "route": "laporan",
+      "width": 390,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan kejadian",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "33-admin-table-mobile",
+      "file": "admin.html",
+      "route": "laporan",
+      "width": 390,
+      "dark": false,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "34-public-map-dark",
+      "file": "public.html",
+      "route": "peta",
+      "width": 1440,
+      "dark": true,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#Waves",
+            "#Mountain",
+            "#Wind"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#rs-flood",
+            "#rs-earthquake",
+            "#rs-landslide"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "35-admin-table-dark",
+      "file": "admin.html",
+      "route": "laporan",
+      "width": 1440,
+      "dark": true,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Laporan masyarakat",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 3,
+          "fixtureTitles": []
+        }
+      ]
+    },
+    {
+      "id": "36-android-map-dark",
+      "file": "android.html",
+      "route": "peta",
+      "width": 768,
+      "dark": true,
+      "versions": [
+        {
+          "version": "before",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#Waves",
+            "#Mountain",
+            "#Wind"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        },
+        {
+          "version": "after",
+          "heading": "Peta informasi",
+          "overflow": false,
+          "logo": true,
+          "markerLegendMatch": true,
+          "markerKeys": [
+            "#rs-flood",
+            "#rs-earthquake",
+            "#rs-landslide"
+          ],
+          "iconOnlyNames": true,
+          "font": true,
+          "demoData": true,
+          "dialogFocus": true,
+          "metrics": [],
+          "rows": 0,
+          "fixtureTitles": []
+        }
+      ]
+    }
+  ],
+  "cloudWrites": 0,
+  "flutterChanged": false,
+  "applicationChanged": false
+}

@@ -1,0 +1,90 @@
+{
+  "report": "REKANSIAGA_P4_C7_CONTROLLED_TEST_ACTIVATION",
+  "project": "rekansiaga-dev",
+  "project_ref": "uiuiouosblyuqgnvfpeh",
+  "function": "sentinel-device-ingest",
+  "function_version": 5,
+  "status": "PARTIAL_PASS_CASE_PENDING",
+  "credential": {
+    "active_test_station_count": 1,
+    "active_test_device_count": 1,
+    "raw_device_token_available_to_runner": false,
+    "owner_supplied_token_to_hidden_prompt": true,
+    "authentication_result": "PASS",
+    "reason": "The rotated token remained owner-held and was entered only through Python getpass; its value was never returned to Codex or stored in evidence."
+  },
+  "activation": {
+    "flag_enabled_temporarily": true,
+    "effective_gate_probe": {
+      "http_status": 415,
+      "code": "JSON_REQUIRED"
+    },
+    "missing_and_invalid_credentials_rejected": true,
+    "heartbeat_sent": true,
+    "heartbeat_id": "66ee6337-184f-4b0b-8944-2b5260850188",
+    "heartbeat_event_id": "c1d4d99d-f3b3-42ba-9799-9cb11ad4da7f",
+    "observation_sent": true,
+    "observation_id": "b80084a6-bcaa-4823-a5d9-a9e42a3e00b5",
+    "observation_event_id": "f3b03e0f-1aab-4554-a8bf-e4a641969f45",
+    "quality_status": "LOW_CONFIDENCE",
+    "source_type": "SIMULATED_TEST",
+    "accepted_measurement": null,
+    "accepted_unit": null,
+    "diagnostic_candidate": {
+      "value": 4.25,
+      "unit": "cm"
+    },
+    "case_created": false,
+    "case_status": "BLOCKED_EDGE_RPC_PARAMETER_MISMATCH"
+  },
+  "public_isolation": {
+    "status": "PASS",
+    "baseline": {
+      "captured_at": "2026-12-01T17:33:21.659654Z",
+      "published_events": 2,
+      "public_feed_total": 2,
+      "public_feed_ids": [
+        "e4aced8b-cdf8-4d04-9736-8b9d987650ef",
+        "05448ce0-4ce1-4394-8b35-e31f02ec427c"
+      ],
+      "notification_queue": 0,
+      "notification_deliveries": 0,
+      "disaster_alerts": 0,
+      "test_markers": 0
+    },
+    "after": {
+      "captured_at": "2026-12-01T17:56:16.076835Z",
+      "published_events": 2,
+      "public_feed_total": 2,
+      "public_feed_ids": [
+        "e4aced8b-cdf8-4d04-9736-8b9d987650ef",
+        "05448ce0-4ce1-4394-8b35-e31f02ec427c"
+      ],
+      "notification_queue": 0,
+      "notification_deliveries": 0,
+      "disaster_alerts": 0,
+      "test_markers": 0
+    }
+  },
+  "final_disabled_state": {
+    "http_status": 503,
+    "response": {
+      "error": {
+        "code": "SERVICE_NOT_READY"
+      }
+    },
+    "status": "PASS"
+  },
+  "safety_note": "The background auto-disable attempt did not change the flag; Codex detected this with a 415 probe, immediately restored false manually, and verified 503. The later case-only window was also closed manually with 503 after no owner request arrived.",
+  "case_failure": {
+    "edge_response": {
+      "http_status": 503,
+      "code": "SERVICE_UNAVAILABLE"
+    },
+    "root_cause": "The deployed handler sends p_event_id and p_observed_at to sentinel_open_case, but the verified Cloud RPC signature accepts only p_device_code, p_device_token, p_observation_id, p_finding_code, p_summary, p_details, and p_idempotency_key.",
+    "local_fix_status": "PASS",
+    "fixed_handler_sha256": "AC818C391612801BBE392265589D51358F3C036DECE3953B828442DDC480808F",
+    "deployment_status": "NOT_AUTHORIZED"
+  },
+  "next_action": "Obtain Edge-only ACC to redeploy sentinel-device-ingest with the corrected handler while the flag remains false; verify 503, then coordinate one case-only retry and immediately restore false."
+}

@@ -1,0 +1,40 @@
+{
+  "calibration_version": "TEST-PAIR-SELF-01",
+  "mode": "TEST",
+  "frame_size": [
+    1080,
+    1440
+  ],
+  "setup_id": "TEST-PAIR-01-SELF",
+  "calibrated_at": null,
+  "roi": [
+    560,
+    540,
+    180,
+    600
+  ],
+  "anchor_box": [
+    415,
+    565,
+    65,
+    70
+  ],
+  "anchor_template": "calibration-self-anchor.png",
+  "zero_level_y_px": 1045,
+  "known_level_y_px": 600,
+  "known_height_cm": 8.0,
+  "anchor_search_radius_px": 32,
+  "reference_base_cm": 2.0,
+  "zero_offset_cm": 1.95,
+  "reference_plane": "EXTERNAL_RULER",
+  "calibration_origin": "SELF_FRAME",
+  "maximum_anchor_shift_px": 5,
+  "minimum_anchor_match": 0.82,
+  "minimum_laplacian_variance": 25.0,
+  "minimum_edge_contrast": 8.0,
+  "minimum_peak_ratio": 2.5,
+  "minimum_median_intensity": 15,
+  "minimum_second_peak_ratio": 1.2,
+  "maximum_median_intensity": 240,
+  "maximum_clipped_fraction": 0.65
+}

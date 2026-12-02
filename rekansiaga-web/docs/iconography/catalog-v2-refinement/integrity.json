@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-10",
+  "scope": "Isolated iconography prototype refinement only",
+  "status": "PASS_INTEGRITY",
+  "checks": [
+    {
+      "repo": "rekansiaga-web",
+      "count": 413,
+      "before": "e62bbde3c1def40ea3c708bc4492ea67df890c4882af27951b8dfb6a9a0c42e4",
+      "after": "e62bbde3c1def40ea3c708bc4492ea67df890c4882af27951b8dfb6a9a0c42e4",
+      "unchanged": true
+    },
+    {
+      "repo": "rekansiaga-mobile-shared",
+      "count": 100,
+      "before": "93908fe325aa0dde0ad69274ad0274bff87bbac658148d7c2e8922b45b73ebe4",
+      "after": "93908fe325aa0dde0ad69274ad0274bff87bbac658148d7c2e8922b45b73ebe4",
+      "unchanged": true
+    }
+  ],
+  "preservedBaselines": [
+    {
+      "path": "brand-exploration/gate-6-prototype",
+      "count": 52,
+      "before": "eabc62d383ab4c4684dccd5d4479af0c86e99d1e57bcf8ad6fe5e958e32c8151",
+      "after": "eabc62d383ab4c4684dccd5d4479af0c86e99d1e57bcf8ad6fe5e958e32c8151",
+      "unchanged": true
+    },
+    {
+      "path": "rekansiaga-web/docs/iconography/catalog-v1",
+      "count": 143,
+      "before": "5116f09ec59636128038f233bd762c95d13073b6decfc08f4bc51e725bed113a",
+      "after": "5116f09ec59636128038f233bd762c95d13073b6decfc08f4bc51e725bed113a",
+      "unchanged": true
+    }
+  ],
+  "logos": [
+    {
+      "path": "Logo-RekanSiaga/Logo RekanSiaga.png",
+      "sha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+      "bytes": 22960624
+    },
+    {
+      "path": "rekansiaga-web/public/brand/logo-RekanSiaga.png",
+      "sha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+      "bytes": 22960624
+    },
+    {
+      "path": "rekansiaga-web/docs/iconography/catalog-v2-refinement/assets/logo-final.png",
+      "sha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+      "bytes": 22960624
+    }
+  ],
+  "algorithm": "SHA256: ordered relative POSIX filename bytes followed by file bytes. Protected directories in listed order, then sorted root manifests/configs; complete baselines sorted recursively.",
+  "protectedDirectories": [
+    "src",
+    "lib",
+    "public",
+    "assets",
+    "scripts",
+    "supabase",
+    "docs/qa/gate7-react"
+  ],
+  "rootSuffixes": [
+    ".json",
+    ".yaml",
+    ".yml",
+    ".html",
+    ".lock",
+    ".toml",
+    ".ts",
+    ".mjs"
+  ],
+  "workingTree": {
+    "webEntriesOutsideV2": 199,
+    "knownBeforeCount": 199,
+    "countMatches": true,
+    "note": "Count comparison plus protected hashes, not a saved bytewise comparison of all Git status lines. Preexisting Gate 7 edits are retained.",
+    "flutterClean": true
+  },
+  "applicationTestsRerun": false,
+  "dependenciesInstalled": false,
+  "applicationMigrationStarted": false,
+  "flutterChanged": false,
+  "backendWrites": 0,
+  "committed": false,
+  "deployed": false
+}

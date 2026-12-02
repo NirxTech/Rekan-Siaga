@@ -1,0 +1,47 @@
+{
+  "fixtureNotice": "TEST_ONLY canonical notification derivation fixture; not live alerts",
+  "snapshot": {
+    "schemaVersion": 1,
+    "snapshotAt": "2030-02-01T00:30:00.000Z",
+    "areas": [
+      {
+        "areaId": "10000000-0000-4000-8000-000000000001",
+        "region": { "id": "20000000-0000-4000-8000-000000000001", "code": "13.71.03.1003", "name": "Ujung Gurun, Padang Barat", "adminLevel": "village", "path": [] },
+        "warnings": {
+          "status": "available", "freshness": "fresh", "source": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id", "fetchedAt": "2030-02-01T00:30:00.000Z", "errorCode": null, "omittedCount": 0,
+          "items": [
+            {
+              "id": "sumbar-cap-1", "title": "Peringatan Sumatera Barat", "description": "Cakupan provinsi; bukan peringatan lokal.", "publisher": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/sumbar.xml", "sourceUpdatedAt": "2030-02-01T00:20:00.000Z", "sentAt": "2030-02-01T00:20:00.000Z", "effectiveAt": "2030-02-01T00:25:00.000Z", "expiresAt": "2030-02-01T02:00:00.000Z", "severity": "Severe", "urgency": "Expected", "certainty": "Likely", "lifecycle": "active", "areaDescriptions": ["Sumatera Barat"], "relevance": "REGIONAL_CONTEXT"
+            }
+          ]
+        }
+      },
+      {
+        "areaId": "10000000-0000-4000-8000-000000000002",
+        "region": { "id": "20000000-0000-4000-8000-000000000002", "code": "13.06", "name": "Kabupaten Agam", "adminLevel": "regency_city", "path": [] },
+        "warnings": {
+          "status": "available", "freshness": "fresh", "source": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id", "fetchedAt": "2030-02-01T00:30:00.000Z", "errorCode": null, "omittedCount": 0,
+          "items": [
+            {
+              "id": "agam-cap-1", "title": "Peringatan Kabupaten Agam", "description": "Cakupan langsung Kabupaten Agam.", "publisher": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/agam.xml", "sourceUpdatedAt": "2030-02-01T00:22:00.000Z", "sentAt": "2030-02-01T00:22:00.000Z", "effectiveAt": "2030-02-01T00:25:00.000Z", "expiresAt": "2030-02-01T01:30:00.000Z", "severity": "Severe", "urgency": "Immediate", "certainty": "Observed", "lifecycle": "active", "areaDescriptions": ["Kabupaten Agam"], "relevance": "DIRECT_MATCH"
+            },
+            {
+              "id": "sumbar-cap-1", "title": "Peringatan Sumatera Barat", "description": "Cakupan provinsi; bukan peringatan lokal.", "publisher": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/sumbar.xml", "sourceUpdatedAt": "2030-02-01T00:20:00.000Z", "sentAt": "2030-02-01T00:20:00.000Z", "effectiveAt": "2030-02-01T00:25:00.000Z", "expiresAt": "2030-02-01T02:00:00.000Z", "severity": "Severe", "urgency": "Expected", "certainty": "Likely", "lifecycle": "active", "areaDescriptions": ["Sumatera Barat"], "relevance": "REGIONAL_CONTEXT"
+            },
+            {
+              "id": "agam-test-cap", "title": "TEST only", "description": "Synthetic test message.", "publisher": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/test.xml", "sourceUpdatedAt": "2030-02-01T00:22:00.000Z", "sentAt": "2030-02-01T00:22:00.000Z", "effectiveAt": "2030-02-01T00:25:00.000Z", "expiresAt": "2030-02-01T01:30:00.000Z", "severity": "Severe", "urgency": "Immediate", "certainty": "Observed", "lifecycle": "test", "areaDescriptions": ["Kabupaten Agam"], "relevance": "DIRECT_MATCH"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "watchedAreas": [
+    { "id": "10000000-0000-4000-8000-000000000001", "region_code": "13.71.03.1003", "region_name": "Ujung Gurun, Padang Barat", "label": "Rumah Padang", "admin_level": "village" },
+    { "id": "10000000-0000-4000-8000-000000000002", "region_code": "13.06", "region_name": "Kabupaten Agam", "label": "Orang Tua — Agam", "admin_level": "regency_city" }
+  ],
+  "expected": [
+    { "id": "BMKG_CAP:agam-cap-1", "category": "DIRECT", "relevance": "DIRECT_MATCH", "targetAreaIds": ["10000000-0000-4000-8000-000000000002"] },
+    { "id": "BMKG_CAP:sumbar-cap-1", "category": "CONTEXT", "relevance": "REGIONAL_CONTEXT", "targetAreaIds": ["10000000-0000-4000-8000-000000000002", "10000000-0000-4000-8000-000000000001"] }
+  ]
+}

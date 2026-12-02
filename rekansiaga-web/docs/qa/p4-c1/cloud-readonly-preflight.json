@@ -1,0 +1,155 @@
+{
+  "kind": "P4-C1 Sentinel Cloud read-only preflight",
+  "projectRef": "uiuiouosblyuqgnvfpeh",
+  "checkedAt": "2026-12-01T02:07:12.890Z",
+  "allowedMethods": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "remoteWrites": 0,
+  "identity": {
+    "host": "uiuiouosblyuqgnvfpeh.supabase.co",
+    "authStatus": 200,
+    "observedProjectRef": "uiuiouosblyuqgnvfpeh",
+    "expectedProjectRef": "uiuiouosblyuqgnvfpeh"
+  },
+  "openApi": {
+    "status": 401,
+    "error": {
+      "code": null,
+      "message": "Secret API key required"
+    },
+    "tables": {
+      "sentinel_station_registry": false,
+      "sentinel_device_registry": false,
+      "sentinel_device_heartbeats": false,
+      "sentinel_calibrations": false,
+      "sentinel_observations": false,
+      "sentinel_monitoring_cases": false,
+      "sentinel_case_reviews": false,
+      "sentinel_registry_audit": false,
+      "sentinel_case_open_audit": false,
+      "sentinel_evidence_metadata": false
+    },
+    "rpcs": {
+      "sentinel_station_dashboard": false,
+      "sentinel_ingest_heartbeat": false,
+      "sentinel_ingest_observation": false,
+      "sentinel_ingest_rekanvision_heartbeat": false,
+      "sentinel_ingest_rekanvision_observation": false,
+      "sentinel_open_case": false,
+      "sentinel_open_test_case_from_observation": false,
+      "sentinel_review_case": false
+    },
+    "p4ObservationColumns": []
+  },
+  "anonymousReads": [
+    {
+      "table": "sentinel_station_registry",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_station_registry"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_device_registry",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_device_registry"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_device_heartbeats",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_device_heartbeats"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_calibrations",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_calibrations"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_observations",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_observations"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_monitoring_cases",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_monitoring_cases"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_case_reviews",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_case_reviews"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_registry_audit",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_registry_audit"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_case_open_audit",
+      "status": 401,
+      "error": {
+        "code": "42501",
+        "message": "permission denied for table sentinel_case_open_audit"
+      },
+      "visibleRows": null
+    },
+    {
+      "table": "sentinel_evidence_metadata",
+      "status": 404,
+      "error": {
+        "code": "PGRST205",
+        "message": "Could not find the table 'public.sentinel_evidence_metadata' in the schema cache"
+      },
+      "visibleRows": null
+    }
+  ],
+  "storage": {
+    "bucketMetadataGetStatus": 400,
+    "bucketMetadataError": {
+      "code": "NoSuchBucket",
+      "message": "Bucket not found"
+    },
+    "fakePublicObjectGetStatus": 400,
+    "fakePublicObjectError": {
+      "code": "NoSuchBucket",
+      "message": "Bucket not found"
+    }
+  },
+  "edge": {
+    "optionsStatus": 405,
+    "allowOrigin": null
+  }
+}

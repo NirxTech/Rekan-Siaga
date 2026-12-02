@@ -1,0 +1,147 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "routeChecks": [],
+  "interactions": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": [
+    "screenshots/01-home-before.png",
+    "screenshots/01-home-after.png",
+    "screenshots/02-guides-before.png",
+    "screenshots/02-guides-after.png",
+    "screenshots/03-map-before.png",
+    "screenshots/03-map-after.png",
+    "screenshots/04-admin-before.png",
+    "screenshots/04-admin-after.png",
+    "screenshots/05-map-dark-before.png",
+    "screenshots/05-map-dark-after.png",
+    "screenshots/06-guides-mobile-before.png",
+    "screenshots/06-guides-mobile-after.png",
+    "screenshots/07-map-mobile-before.png",
+    "screenshots/07-map-mobile-after.png",
+    "screenshots/08-admin-mobile-before.png",
+    "screenshots/08-admin-mobile-after.png"
+  ],
+  "status": "PASS_REACT_DOCUMENTATION_PREVIEW",
+  "kind": "DOCUMENTATION ONLY: unchanged React Gate 7 rendered locally; after images modify browser DOM only; all network intercepted; synthetic fixture, no live disaster or backend claim",
+  "previews": [
+    {
+      "id": "01-home",
+      "route": "/",
+      "width": 1440,
+      "dark": false,
+      "markers": 0,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "02-guides",
+      "route": "/panduan",
+      "width": 1440,
+      "dark": false,
+      "markers": 0,
+      "markerLegendDifferences": [],
+      "guideCategories": 4,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "03-map",
+      "route": "/peta",
+      "width": 1440,
+      "dark": false,
+      "markers": 7,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "04-admin",
+      "route": "/admin",
+      "width": 1440,
+      "dark": false,
+      "markers": 0,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "05-map-dark",
+      "route": "/peta",
+      "width": 1440,
+      "dark": true,
+      "markers": 7,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "06-guides-mobile",
+      "route": "/panduan",
+      "width": 390,
+      "dark": false,
+      "markers": 0,
+      "markerLegendDifferences": [],
+      "guideCategories": 4,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "07-map-mobile",
+      "route": "/peta",
+      "width": 390,
+      "dark": false,
+      "markers": 7,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png",
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    },
+    {
+      "id": "08-admin-mobile",
+      "route": "/admin",
+      "width": 390,
+      "dark": false,
+      "markers": 0,
+      "markerLegendDifferences": [],
+      "guideCategories": 0,
+      "logoSources": [
+        "/brand/logo-RekanSiaga.png"
+      ],
+      "overflow": false
+    }
+  ],
+  "catalogChecks": [],
+  "externalRequestsAllIntercepted": true,
+  "cloudWrites": 0
+}

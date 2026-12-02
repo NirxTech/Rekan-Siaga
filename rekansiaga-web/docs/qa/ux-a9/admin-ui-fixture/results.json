@@ -1,0 +1,26 @@
+{
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "routeChecks": [
+    {
+      "route": "/admin",
+      "width": 390,
+      "overflow": false,
+      "isolatedPresentation": true
+    },
+    {
+      "route": "/admin/laporan",
+      "width": 390,
+      "overflow": false,
+      "isolatedPresentation": true
+    }
+  ],
+  "interactions": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": [],
+  "failure": "Timeout: /admin/laporan/id-uji"
+}

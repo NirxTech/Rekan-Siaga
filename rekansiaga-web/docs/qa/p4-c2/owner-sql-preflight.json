@@ -1,0 +1,36 @@
+{
+  "project": "rekansiaga-dev",
+  "project_ref": "uiuiouosblyuqgnvfpeh",
+  "source": "owner-authorized read-only Supabase SQL Editor result supplied 2026-12-01",
+  "remote_writes": 0,
+  "p4_preflight": {
+    "base_objects": {
+      "cases": true,
+      "devices": true,
+      "calibrations": true,
+      "observations": true,
+      "private_bucket": true,
+      "sensitive_base_rls": true,
+      "evidence_bucket_contract": true,
+      "evidence_staff_read_policy": true
+    },
+    "extension_conflicts": {
+      "ingest_rpc_exists": false,
+      "evidence_metadata_exists": false
+    },
+    "historical_conflicts": {
+      "rejected_rows_with_measurement": 0,
+      "valid_rows_without_calibration": 0
+    }
+  },
+  "bucket_row": {
+    "id": "sentinel-evidence",
+    "name": "sentinel-evidence",
+    "public": false,
+    "file_size_limit": 5242880,
+    "allowed_mime_types": [
+      "image/jpeg",
+      "image/png"
+    ]
+  }
+}

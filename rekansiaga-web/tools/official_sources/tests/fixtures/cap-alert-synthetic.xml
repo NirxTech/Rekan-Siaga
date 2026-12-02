@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>TEST-CAP-2030-0001</identifier>
+  <sender>info@bmkg.go.id</sender>
+  <sent>2030-02-01T00:00:00+00:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id-ID</language>
+    <category>Met</category>
+    <event>Cuaca ekstrem (fixture sintetis)</event>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <headline>Fixture kontrak saja</headline>
+    <description>Bukan peringatan yang sedang berlaku.</description>
+    <effective>2030-02-01T00:00:00Z</effective>
+    <expires>2030-02-01T03:00:00Z</expires>
+    <area>
+      <areaDesc>Area Uji</areaDesc>
+      <polygon>-0.9,100.3 -0.8,100.3 -0.8,100.4 -0.9,100.3</polygon>
+    </area>
+  </info>
+</alert>

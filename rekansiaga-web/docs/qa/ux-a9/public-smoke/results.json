@@ -1,0 +1,366 @@
+{
+  "widths": [
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "routeChecks": [
+    {
+      "route": "/",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/informasi",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/informasi/artikel-uji",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/pemantauan/id-uji",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/peta",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/laporan",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/laporan/lacak",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/donasi",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/panduan",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/panduan/id-uji",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/darurat",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/403",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/tidak-ada",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "interactions": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": [],
+  "failure": "Home heading missing"
+}

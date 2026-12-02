@@ -1,0 +1,73 @@
+{
+  "fixtureNotice": "TEST_ONLY synthetic fixture; never live source data",
+  "input": {
+    "areas": [{
+      "id": "10000000-0000-4000-8000-000000000002",
+      "region_id": "20000000-0000-4000-8000-000000000002",
+      "region_code": "13.06",
+      "admin_level": "regency_city"
+    }]
+  },
+  "snapshot": {
+    "schemaVersion": 1,
+    "snapshotAt": "2030-02-01T00:30:00.000Z",
+    "areas": [{
+      "areaId": "10000000-0000-4000-8000-000000000002",
+      "region": {
+        "id": "20000000-0000-4000-8000-000000000002",
+        "code": "13.06",
+        "name": "Sumatera Barat, Agam",
+        "adminLevel": "regency_city",
+        "path": [
+          { "id": "30000000-0000-4000-8000-000000000001", "code": "13", "name": "Sumatera Barat", "adminLevel": "province" },
+          { "id": "20000000-0000-4000-8000-000000000002", "code": "13.06", "name": "Agam", "adminLevel": "regency_city" }
+        ]
+      },
+      "forecast": {
+        "status": "not_covered", "freshness": "unknown", "source": "BMKG",
+        "sourceUrl": "https://data.bmkg.go.id/prakiraan-cuaca/", "fetchedAt": "2030-02-01T00:30:00.000Z",
+        "issuedAt": null, "adm4": null, "coverage": "ADM4_REQUIRED", "location": null, "errorCode": null, "items": []
+      },
+      "warnings": {
+        "status": "available", "freshness": "fresh", "source": "BMKG",
+        "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id", "fetchedAt": "2030-02-01T00:30:00.000Z",
+        "errorCode": null, "omittedCount": 0,
+        "items": [{
+          "id": "agam-cap", "title": "Peringatan Agam", "description": "CAP resmi sintetis untuk kontrak uji.",
+          "publisher": "BMKG", "sourceUrl": "https://www.bmkg.go.id/alerts/nowcast/id/agam-cap_alert.xml",
+          "sourceUpdatedAt": "2030-02-01T00:30:00.000Z", "sentAt": "2030-02-01T00:30:00.000Z",
+          "effectiveAt": "2030-02-01T00:30:00.000Z", "expiresAt": "2030-02-01T02:00:00.000Z",
+          "severity": "Severe", "urgency": "Expected", "certainty": "Likely", "lifecycle": "active",
+          "areaDescriptions": ["Kabupaten Agam"], "relevance": "DIRECT_MATCH"
+        }]
+      },
+      "earthquakes": {
+        "status": "available", "freshness": "fresh", "source": "BMKG",
+        "sourceUrl": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json", "fetchedAt": "2030-02-01T00:30:00.000Z",
+        "errorCode": null,
+        "items": [{
+          "id": "quake-agam-context", "occurredAt": "2030-02-01T00:30:00.000Z", "magnitude": 5.1,
+          "depth": "10 km", "latitude": -0.9, "longitude": 100.3, "area": "Sumatera Barat",
+          "officialStatement": null, "felt": null, "shakemapUrl": null, "relevance": "REGIONAL_CONTEXT"
+        }],
+        "coverage": "SUMBAR_CONTEXT_BOUNDING_BOX",
+        "coverageNote": "Konteks regional geografis; bukan batas administrasi atau penilaian dampak lokal."
+      },
+      "events": {
+        "status": "available", "freshness": "fresh", "source": "RekanSiaga", "sourceUrl": "",
+        "fetchedAt": "2030-02-01T00:30:00.000Z", "errorCode": null,
+        "latestUpdatedAt": "2030-02-01T00:30:00.000Z",
+        "items": [{
+          "id": "40000000-0000-4000-8000-000000000001", "title": "Kejadian terbit Agam",
+          "description": "Data kontrak sintetis.", "disasterType": "Banjir", "eventStatus": "ongoing",
+          "verificationStatus": "staff_verified", "regionName": "Agam", "regionCode": "13.06", "publishedAt": null,
+          "occurredAt": "2030-02-01T00:30:00.000Z", "sourceUpdatedAt": "2030-02-01T00:30:00.000Z",
+          "updatedAt": "2030-02-01T00:30:00.000Z", "publisher": "RekanSiaga", "sourceType": "internal_curated",
+          "sourceUrl": null,
+          "locations": [{ "id": "50000000-0000-4000-8000-000000000001", "label": "Lokasi contoh", "isPrimary": true }],
+          "relevance": "DIRECT_MATCH"
+        }]
+      }
+    }]
+  }
+}

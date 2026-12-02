@@ -1,0 +1,30 @@
+/* Preview-only overrides. Layout, type, palette, navigation and data remain baseline. */
+.icon{stroke-width:2}
+.icon-box{box-shadow:none}
+.map-marker{box-shadow:none}
+.map-marker[aria-pressed=true]{outline:3px solid var(--focus);outline-offset:3px}
+.motion-status{font-size:11px;max-width:22rem;color:var(--muted)}
+.motion-confirmation{display:inline-flex;color:var(--success)}
+.review-controls .motion-status,.review-controls .motion-confirmation{color:inherit}
+[data-motion-host]{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0}
+#prototype-refresh{display:inline-flex;align-items:center;gap:8px}
+.review-controls{flex-wrap:wrap}
+.review-label strong{max-width:21rem}
+.motion-panel{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.motion-panel button{display:inline-flex;gap:8px;align-items:center}
+#demo-panel-toggle svg{transition:transform 160ms ease-out}
+#demo-panel{padding:16px;border:1px solid var(--control);border-radius:8px;margin-top:12px}
+.prototype-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prototype-links article{border:1px solid var(--line);padding:20px;border-radius:12px;background:var(--surface)}
+.prototype-links a{display:inline-flex;min-height:44px;align-items:center;margin-right:12px}
+.compare.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare.three small{font-size:10px}
+.compare.three p{font-size:11px}
+.monochrome{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:20px}
+.monochrome article{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:center}
+.monochrome .sizes{justify-content:center;gap:12px}
+.monochrome .sizes span{min-width:0}
+html[data-reduced-motion=true] *,html[data-reduced-motion=true] *::before,html[data-reduced-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:960px){.monochrome{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.prototype-links{grid-template-columns:1fr}.monochrome{grid-template-columns:repeat(2,minmax(0,1fr))}.motion-status{max-width:100%}.review-controls #prototype-refresh{min-height:44px}}

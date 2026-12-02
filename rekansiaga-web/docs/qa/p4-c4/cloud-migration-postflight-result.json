@@ -1,0 +1,32 @@
+[
+  {
+    "p4_postflight": {
+      "anon_evidence_metadata_read": false,
+      "anon_observation_read": false,
+      "authenticated_direct_observation_write": false,
+      "dashboard_authenticated_only": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "evidence_bucket_contract": true,
+      "evidence_metadata_force_rls": false,
+      "evidence_metadata_rls": true,
+      "evidence_storage_read_policy": true,
+      "heartbeat_rpc_service_only": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": true
+      },
+      "ingest_rpc_service_only": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": true
+      },
+      "invalid_measurements": 0,
+      "legacy_invalid_rows": 0,
+      "staff_case_quality_contract": true,
+      "valid_test_calibration_mismatch": 0
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "status": "PASS_STRUCTURAL_SVG",
+  "icons": [
+    {
+      "name": "rs-earthquake",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "90aa686cdf1ef045cb389f7587c908bbf084de720c543022c08eb147c19529bc"
+    },
+    {
+      "name": "rs-tsunami",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "09119f6c18fe0c73db7aaa40c907f5f75ee6b0b5ca9a26144e2950522aa4fbe6"
+    },
+    {
+      "name": "rs-flood",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "3115dc3fe8557c7004f427ef2b474ee3bd9e9bf63594c51d531ca9b1c443c78c"
+    },
+    {
+      "name": "rs-debris-flow",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "bb58d73741a57e600dbc75bea926b60c984d0eae6cb16c595d076a0ccbe119a8"
+    },
+    {
+      "name": "rs-landslide",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "18e7e1e2d03e677305c542a6b63af9c1011813c4579034de9053fc50293bd8a0"
+    },
+    {
+      "name": "rs-volcano",
+      "validXml": true,
+      "allowedNodesOnly": true,
+      "externalReferences": false,
+      "grid24": true,
+      "stroke2": true,
+      "matchingWholeGeometryAmong72LucideReferences": [],
+      "fileSha256": "e472e0a81779b1c300cd9369488461fb0d467853e38c90c3cd190029784a67ae"
+    }
+  ],
+  "originalityLimit": "Exact structural comparison of this reference set is not a legal originality, novelty, or trademark clearance."
+}

@@ -1,0 +1,42 @@
+{
+  "lokasi": {
+    "adm1": "13",
+    "adm2": "13.71",
+    "adm3": "13.71.01",
+    "adm4": "13.71.01.1001",
+    "provinsi": "Provinsi Uji",
+    "kotkab": "Kota Uji",
+    "kecamatan": "Kecamatan Uji",
+    "desa": "Kelurahan Uji",
+    "timezone": "Asia/Jakarta"
+  },
+  "data": [{
+    "lokasi": { "adm4": "13.71.01.1001", "type": "adm4" },
+    "cuaca": [[
+      {
+        "datetime": "2030-02-01T00:00:00Z",
+        "utc_datetime": "2030-02-01 00:00:00",
+        "local_datetime": "2030-02-01 07:00:00",
+        "analysis_date": "2030-01-31T18:00:00",
+        "t": 27,
+        "hu": 84,
+        "weather_desc": "Berawan",
+        "ws": 5.2,
+        "wd": "NW",
+        "vs_text": "> 10 km"
+      },
+      {
+        "datetime": "2030-02-01T03:00:00Z",
+        "utc_datetime": "2030-02-01T03:00:00Z",
+        "local_datetime": "2030-02-01 10:00:00",
+        "analysis_date": "2030-01-31T18:00:00Z",
+        "t": 29,
+        "hu": 76,
+        "weather_desc": "Hujan Ringan",
+        "ws": 6.1,
+        "wd": "N",
+        "vs_text": "> 10 km"
+      }
+    ]]
+  }]
+}

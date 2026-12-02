@@ -1,0 +1,141 @@
+{
+  "admin": [
+    {
+      "route": "/admin",
+      "label": "Dashboard",
+      "icon": "LayoutDashboard",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/laporan",
+      "label": "Laporan masyarakat",
+      "icon": "ClipboardList",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/kejadian",
+      "label": "Kejadian bencana",
+      "icon": "TriangleAlert",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/artikel",
+      "label": "Artikel",
+      "icon": "Newspaper",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/sos",
+      "label": "Pusat SOS",
+      "icon": "Siren",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/panduan",
+      "label": "Panduan mitigasi",
+      "icon": "BookOpen",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/kontak-darurat",
+      "label": "Kontak darurat",
+      "icon": "Phone",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/lokasi-bantuan",
+      "label": "Lokasi bantuan",
+      "icon": "MapPinned",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/audit",
+      "label": "Audit tindakan",
+      "icon": "ShieldCheck",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/staf",
+      "label": "Manajemen staf",
+      "icon": "Users",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/notifikasi",
+      "label": "Notifikasi",
+      "icon": "Bell",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/sumber-data",
+      "label": "Sumber data",
+      "icon": "Database",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    },
+    {
+      "route": "/admin/pengaturan",
+      "label": "Pengaturan",
+      "icon": "Settings",
+      "decision": "KEEP; bind by stable path; preserve permissions and flags"
+    }
+  ],
+  "public": [
+    {
+      "label": "Beranda",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Informasi",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Pemantauan",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Peta",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Laporan",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Donasi",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    },
+    {
+      "label": "Panduan Siaga",
+      "icon": null,
+      "decision": "KEEP TEXT NAVIGATION; do not add decorative icons"
+    }
+  ],
+  "androidFuture": [
+    [
+      "Beranda",
+      "House"
+    ],
+    [
+      "Informasi",
+      "Newspaper"
+    ],
+    [
+      "Peta",
+      "Map"
+    ],
+    [
+      "Lapor",
+      "FilePenLine"
+    ],
+    [
+      "Donasi",
+      "HeartHandshake"
+    ]
+  ]
+}

@@ -1,0 +1,2926 @@
+[
+  {
+    "p4_c3_preflight": {
+      "report": "REKANSIAGA_P4_C3_FINAL_TARGETED_READONLY_PREFLIGHT",
+      "indexes": [
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_calibrations_pkey ON public.sentinel_calibrations USING btree (id)",
+          "index_name": "sentinel_calibrations_pkey",
+          "table_name": "sentinel_calibrations"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_calibrations_station_id_calibration_version_key ON public.sentinel_calibrations USING btree (station_id, calibration_version)",
+          "index_name": "sentinel_calibrations_station_id_calibration_version_key",
+          "table_name": "sentinel_calibrations"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_device_heartbeats_device_id_event_id_key ON public.sentinel_device_heartbeats USING btree (device_id, event_id)",
+          "index_name": "sentinel_device_heartbeats_device_id_event_id_key",
+          "table_name": "sentinel_device_heartbeats"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_device_heartbeats_pkey ON public.sentinel_device_heartbeats USING btree (id)",
+          "index_name": "sentinel_device_heartbeats_pkey",
+          "table_name": "sentinel_device_heartbeats"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_heartbeat_device_time_idx ON public.sentinel_device_heartbeats USING btree (device_id, observed_at DESC)",
+          "index_name": "sentinel_heartbeat_device_time_idx",
+          "table_name": "sentinel_device_heartbeats"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_device_registry_device_code_key ON public.sentinel_device_registry USING btree (device_code)",
+          "index_name": "sentinel_device_registry_device_code_key",
+          "table_name": "sentinel_device_registry"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_device_registry_pkey ON public.sentinel_device_registry USING btree (id)",
+          "index_name": "sentinel_device_registry_pkey",
+          "table_name": "sentinel_device_registry"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_device_station_active_idx ON public.sentinel_device_registry USING btree (station_id, is_active)",
+          "index_name": "sentinel_device_station_active_idx",
+          "table_name": "sentinel_device_registry"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_case_queue_idx ON public.sentinel_monitoring_cases USING btree (case_status, opened_at DESC)",
+          "index_name": "sentinel_case_queue_idx",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_case_source_idx ON public.sentinel_monitoring_cases USING btree (source_id, opened_at DESC)",
+          "index_name": "sentinel_case_source_idx",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_case_station_idx ON public.sentinel_monitoring_cases USING btree (station_id, opened_at DESC)",
+          "index_name": "sentinel_case_station_idx",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_monitoring_cases_idempotency_key_key ON public.sentinel_monitoring_cases USING btree (idempotency_key)",
+          "index_name": "sentinel_monitoring_cases_idempotency_key_key",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_monitoring_cases_pkey ON public.sentinel_monitoring_cases USING btree (id)",
+          "index_name": "sentinel_monitoring_cases_pkey",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_one_test_case_per_observation_idx ON public.sentinel_monitoring_cases USING btree (observation_id) WHERE ((observation_id IS NOT NULL) AND (mode = 'TEST'::text))",
+          "index_name": "sentinel_one_test_case_per_observation_idx",
+          "table_name": "sentinel_monitoring_cases"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_observation_quality_time_idx ON public.sentinel_observations USING btree (quality_status, observed_at DESC)",
+          "index_name": "sentinel_observation_quality_time_idx",
+          "table_name": "sentinel_observations"
+        },
+        {
+          "definition": "CREATE INDEX sentinel_observation_station_time_idx ON public.sentinel_observations USING btree (station_id, observed_at DESC)",
+          "index_name": "sentinel_observation_station_time_idx",
+          "table_name": "sentinel_observations"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_observations_device_id_event_id_key ON public.sentinel_observations USING btree (device_id, event_id)",
+          "index_name": "sentinel_observations_device_id_event_id_key",
+          "table_name": "sentinel_observations"
+        },
+        {
+          "definition": "CREATE UNIQUE INDEX sentinel_observations_pkey ON public.sentinel_observations USING btree (id)",
+          "index_name": "sentinel_observations_pkey",
+          "table_name": "sentinel_observations"
+        }
+      ],
+      "functions": [
+        {
+          "owner": "postgres",
+          "source": "\r\n SELECT EXISTS(\r\n  SELECT 1 FROM public.staff_profiles sp\r\n  JOIN public.staff_role_assignments sra ON sra.staff_id=sp.user_id\r\n  JOIN public.roles r ON r.id=sra.role_id\r\n  WHERE sp.user_id=(SELECT auth.uid()) AND sp.is_active AND r.code=ANY(p_codes)\r\n ); ",
+          "leakproof": false,
+          "signature": "has_staff_role(text[])",
+          "volatility": "s",
+          "result_type": "boolean",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=\"\""
+          ],
+          "function_name": "has_staff_role",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_id uuid;\r\nBEGIN\r\n  IF auth.uid() IS NULL OR NOT public.has_staff_role(ARRAY['super_admin']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  INSERT INTO public.sentinel_station_registry(station_code,station_name,source_id,region_id,location_label,created_by)\r\n  VALUES(upper(btrim(p_station_code)),btrim(p_station_name),p_source_id,p_region_id,nullif(btrim(p_location_label),''),auth.uid())\r\n  RETURNING id INTO v_id;\r\n  INSERT INTO public.sentinel_registry_audit(entity_type,entity_id,operation,actor_id,correlation_id,details)\r\n  VALUES('STATION',v_id,'CREATED',auth.uid(),coalesce(p_correlation_id,gen_random_uuid()),'Station registry entry created');\r\n  RETURN QUERY SELECT v_id,upper(btrim(p_station_code));\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_create_station(text,text,uuid,uuid,text,uuid)",
+          "volatility": "v",
+          "result_type": "TABLE(station_id uuid, station_code text)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_create_station",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_device public.sentinel_device_registry%ROWTYPE; v_id uuid; v_received timestamptz;\r\n  v_duplicate boolean; v_existing public.sentinel_device_heartbeats%ROWTYPE;\r\nBEGIN\r\n  IF auth.role() IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501'; END IF;\r\n  IF p_device_token IS NULL OR p_device_token !~ '^[0-9a-f]{64}$'\r\n     OR p_event_id IS NULL OR p_observed_at IS NULL\r\n     OR p_observed_at < now() - interval '7 days' OR p_observed_at > now() + interval '5 minutes'\r\n     OR p_device_state NOT IN ('ONLINE','DEGRADED','OFFLINE')\r\n     OR (p_battery_percent IS NOT NULL AND p_battery_percent NOT BETWEEN 0 AND 100)\r\n     OR (p_app_version IS NOT NULL AND length(p_app_version) > 64) THEN\r\n    RAISE EXCEPTION 'Invalid heartbeat' USING ERRCODE = '22023';\r\n  END IF;\r\n  SELECT d.* INTO v_device FROM public.sentinel_device_registry d\r\n   WHERE d.device_code = p_device_code AND d.is_active\r\n     AND d.token_hash = encode(sha256(convert_to(p_device_token, 'UTF8')), 'hex');\r\n  IF NOT FOUND THEN RAISE EXCEPTION 'Invalid device credential' USING ERRCODE = '28000'; END IF;\r\n  INSERT INTO public.sentinel_device_heartbeats(device_id,event_id,observed_at,device_state,battery_percent,app_version)\r\n  VALUES(v_device.id,p_event_id,p_observed_at,p_device_state,p_battery_percent,p_app_version)\r\n  ON CONFLICT(device_id,event_id) DO NOTHING\r\n  RETURNING id, sentinel_device_heartbeats.received_at INTO v_id,v_received;\r\n  v_duplicate := NOT FOUND;\r\n  IF v_duplicate THEN\r\n    SELECT hb.* INTO v_existing FROM public.sentinel_device_heartbeats hb\r\n     WHERE hb.device_id = v_device.id AND hb.event_id = p_event_id;\r\n    IF v_existing.observed_at IS DISTINCT FROM p_observed_at\r\n       OR v_existing.device_state IS DISTINCT FROM p_device_state\r\n       OR v_existing.battery_percent IS DISTINCT FROM p_battery_percent\r\n       OR v_existing.app_version IS DISTINCT FROM p_app_version THEN\r\n      RAISE EXCEPTION 'Idempotency key reused with different heartbeat data' USING ERRCODE = '23505';\r\n    END IF;\r\n    v_id := v_existing.id; v_received := v_existing.received_at;\r\n  END IF;\r\n  RETURN QUERY SELECT v_id, v_device.station_id, v_received, v_duplicate;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_ingest_heartbeat(text,text,uuid,timestamp with time zone,text,smallint,text)",
+          "volatility": "v",
+          "result_type": "TABLE(heartbeat_id uuid, station_id uuid, received_at timestamp with time zone, duplicate boolean)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_ingest_heartbeat",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_device public.sentinel_device_registry%ROWTYPE; v_id uuid; v_received timestamptz;\r\n  v_duplicate boolean; v_existing public.sentinel_observations%ROWTYPE;\r\nBEGIN\r\n  IF auth.role() IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501'; END IF;\r\n  IF p_device_token IS NULL OR p_device_token !~ '^[0-9a-f]{64}$'\r\n     OR p_event_id IS NULL OR p_observed_at IS NULL\r\n     OR p_observed_at < now() - interval '7 days' OR p_observed_at > now() + interval '5 minutes'\r\n     OR p_observation_type NOT IN ('WATER_LEVEL','CAMERA_FRAME','SOURCE_STATUS','DEVICE_STATUS')\r\n     OR p_quality_status NOT IN ('VALID_TEST','INVALID','UNKNOWN')\r\n     OR (p_quality_score IS NOT NULL AND p_quality_score NOT BETWEEN 0 AND 1)\r\n     OR (p_quality_reason IS NOT NULL AND length(p_quality_reason) > 1000)\r\n     OR (p_source_record_id IS NOT NULL AND length(p_source_record_id) > 200)\r\n     OR (p_source_url IS NOT NULL AND length(p_source_url) > 2048)\r\n     OR (p_source_authority IS NOT NULL AND length(p_source_authority) > 120)\r\n     OR (p_evidence_path IS NOT NULL AND p_evidence_path !~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.](jpg|png)$')\r\n     OR jsonb_typeof(coalesce(p_metadata,'{}'::jsonb)) IS DISTINCT FROM 'object'\r\n     OR ((p_measured_value IS NULL) <> (p_unit IS NULL))\r\n     OR (p_unit IS NOT NULL AND p_unit NOT IN ('cm','mm','boolean','status')) THEN\r\n    RAISE EXCEPTION 'Invalid TEST observation' USING ERRCODE = '22023';\r\n  END IF;\r\n  SELECT d.* INTO v_device FROM public.sentinel_device_registry d\r\n   WHERE d.device_code = p_device_code AND d.is_active\r\n     AND d.token_hash = encode(sha256(convert_to(p_device_token, 'UTF8')), 'hex');\r\n  IF NOT FOUND THEN RAISE EXCEPTION 'Invalid device credential' USING ERRCODE = '28000'; END IF;\r\n  IF p_calibration_id IS NOT NULL AND NOT EXISTS (\r\n    SELECT 1 FROM public.sentinel_calibrations c\r\n     WHERE c.id = p_calibration_id AND c.station_id = v_device.station_id AND c.mode = 'TEST'\r\n  ) THEN RAISE EXCEPTION 'Calibration does not belong to station' USING ERRCODE = '22023'; END IF;\r\n  INSERT INTO public.sentinel_observations(\r\n    station_id,device_id,event_id,observed_at,observation_type,measured_value,unit,\r\n    quality_status,quality_score,quality_reason,calibration_id,source_record_id,source_url,\r\n    source_authority,source_fetched_at,evidence_path,metadata\r\n  ) VALUES (\r\n    v_device.station_id,v_device.id,p_event_id,p_observed_at,p_observation_type,p_measured_value,p_unit,\r\n    p_quality_status,p_quality_score,p_quality_reason,p_calibration_id,p_source_record_id,p_source_url,\r\n    p_source_authority,p_source_fetched_at,p_evidence_path,coalesce(p_metadata,'{}'::jsonb)\r\n  ) ON CONFLICT(device_id,event_id) DO NOTHING\r\n  RETURNING id, sentinel_observations.received_at INTO v_id,v_received;\r\n  v_duplicate := NOT FOUND;\r\n  IF v_duplicate THEN\r\n    SELECT o.* INTO v_existing FROM public.sentinel_observations o\r\n     WHERE o.device_id = v_device.id AND o.event_id = p_event_id;\r\n    IF v_existing.observed_at IS DISTINCT FROM p_observed_at\r\n       OR v_existing.observation_type IS DISTINCT FROM p_observation_type\r\n       OR v_existing.measured_value IS DISTINCT FROM p_measured_value\r\n       OR v_existing.unit IS DISTINCT FROM p_unit\r\n       OR v_existing.quality_status IS DISTINCT FROM p_quality_status\r\n       OR v_existing.quality_score IS DISTINCT FROM p_quality_score\r\n       OR v_existing.quality_reason IS DISTINCT FROM p_quality_reason\r\n       OR v_existing.calibration_id IS DISTINCT FROM p_calibration_id\r\n       OR v_existing.evidence_path IS DISTINCT FROM p_evidence_path THEN\r\n      RAISE EXCEPTION 'Idempotency key reused with different observation data' USING ERRCODE = '23505';\r\n    END IF;\r\n    v_id := v_existing.id; v_received := v_existing.received_at;\r\n  END IF;\r\n  RETURN QUERY SELECT v_id, v_device.station_id, v_received, v_duplicate;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_ingest_observation(text,text,uuid,timestamp with time zone,text,numeric,text,text,numeric,text,uuid,text,text,text,timestamp with time zone,text,jsonb)",
+          "volatility": "v",
+          "result_type": "TABLE(observation_id uuid, station_id uuid, received_at timestamp with time zone, duplicate boolean)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_ingest_observation",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_token text; v_code text;\r\nBEGIN\r\n  IF auth.uid() IS NULL OR NOT public.has_staff_role(ARRAY['super_admin']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  v_token := replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');\r\n  SELECT d.device_code INTO v_code FROM public.sentinel_device_registry d WHERE d.id = p_device_id AND d.is_active FOR UPDATE;\r\n  IF NOT FOUND THEN RAISE EXCEPTION 'Device not found' USING ERRCODE = 'P0002'; END IF;\r\n  UPDATE public.sentinel_device_registry d\r\n     SET token_hash = encode(sha256(convert_to(v_token, 'UTF8')), 'hex'), updated_at = now()\r\n   WHERE d.id = p_device_id;\r\n  INSERT INTO public.sentinel_registry_audit(entity_type,entity_id,operation,actor_id,correlation_id,details)\r\n  VALUES('DEVICE',p_device_id,'TOKEN_ROTATED',auth.uid(),gen_random_uuid(),'Device token rotated; previous token revoked');\r\n  RETURN QUERY SELECT v_code,v_token;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_issue_device_token(uuid)",
+          "volatility": "v",
+          "result_type": "TABLE(device_code text, device_token text)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_issue_device_token",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_device public.sentinel_device_registry%ROWTYPE; v_observation public.sentinel_observations%ROWTYPE;\r\n  v_id uuid; v_version integer; v_duplicate boolean;\r\nBEGIN\r\n  IF auth.role() IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501'; END IF;\r\n  IF p_device_token IS NULL OR p_device_token !~ '^[0-9a-f]{64}$'\r\n     OR p_finding_code NOT IN ('DEVICE_OFFLINE','HEARTBEAT_STALE','OBSERVATION_INVALID','OBSERVATION_UNKNOWN','SOURCE_UNAVAILABLE','SOURCE_STALE','OTHER_TEST')\r\n     OR p_summary IS NULL OR length(btrim(p_summary)) NOT BETWEEN 3 AND 300\r\n     OR (p_details IS NOT NULL AND length(p_details) > 2000)\r\n     OR p_idempotency_key IS NULL OR p_idempotency_key !~ '^[A-Za-z0-9._:-]{8,160}$' THEN\r\n    RAISE EXCEPTION 'Invalid TEST case' USING ERRCODE = '22023';\r\n  END IF;\r\n  SELECT d.* INTO v_device FROM public.sentinel_device_registry d\r\n   WHERE d.device_code = p_device_code AND d.is_active\r\n     AND d.token_hash = encode(sha256(convert_to(p_device_token, 'UTF8')), 'hex');\r\n  IF NOT FOUND THEN RAISE EXCEPTION 'Invalid device credential' USING ERRCODE = '28000'; END IF;\r\n  IF p_observation_id IS NOT NULL THEN\r\n    SELECT o.* INTO v_observation FROM public.sentinel_observations o\r\n     WHERE o.id = p_observation_id AND o.device_id = v_device.id;\r\n    IF NOT FOUND THEN RAISE EXCEPTION 'Observation not found for device' USING ERRCODE = '22023'; END IF;\r\n  END IF;\r\n  INSERT INTO public.sentinel_monitoring_cases(station_id,observation_id,case_origin,finding_code,summary,details,mode,idempotency_key)\r\n  VALUES(v_device.station_id,p_observation_id,'DEVICE_TEST',p_finding_code,btrim(p_summary),p_details,'TEST',p_idempotency_key)\r\n  ON CONFLICT(idempotency_key) DO NOTHING\r\n  RETURNING sentinel_monitoring_cases.id, sentinel_monitoring_cases.case_version INTO v_id,v_version;\r\n  v_duplicate := NOT FOUND;\r\n  IF v_duplicate THEN\r\n    SELECT c.id,c.case_version INTO v_id,v_version FROM public.sentinel_monitoring_cases c\r\n     WHERE c.idempotency_key = p_idempotency_key AND c.station_id = v_device.station_id\r\n       AND c.observation_id IS NOT DISTINCT FROM p_observation_id\r\n       AND c.finding_code = p_finding_code AND c.summary = btrim(p_summary)\r\n       AND c.details IS NOT DISTINCT FROM p_details;\r\n    IF NOT FOUND THEN RAISE EXCEPTION 'Idempotency key reused with different case data' USING ERRCODE = '23505'; END IF;\r\n  END IF;\r\n  RETURN QUERY SELECT v_id,v_version,v_duplicate;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_open_case(text,text,uuid,text,text,text,text)",
+          "volatility": "v",
+          "result_type": "TABLE(case_id uuid, case_version integer, duplicate boolean)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_open_case",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE\r\n  v_observation public.sentinel_observations%ROWTYPE;\r\n  v_case public.sentinel_monitoring_cases%ROWTYPE;\r\n  v_finding text;\r\n  v_summary text;\r\n  v_details text;\r\n  v_inserted boolean := false;\r\n  v_actor uuid := auth.uid();\r\nBEGIN\r\n  IF v_actor IS NULL OR NOT public.has_staff_role(ARRAY['super_admin','report_verifier']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  IF p_observation_id IS NULL THEN\r\n    RAISE EXCEPTION 'Observation ID is required' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  -- Lock the canonical source row so repeated operator actions serialize.\r\n  SELECT o.* INTO v_observation\r\n  FROM public.sentinel_observations AS o\r\n  WHERE o.id = p_observation_id\r\n  FOR UPDATE;\r\n  IF NOT FOUND THEN\r\n    RAISE EXCEPTION 'TEST observation not found' USING ERRCODE = 'P0002';\r\n  END IF;\r\n  IF v_observation.mode <> 'TEST'\r\n     OR v_observation.station_id IS NULL\r\n     OR v_observation.device_id IS NULL\r\n     OR NOT EXISTS (\r\n       SELECT 1 FROM public.sentinel_device_registry AS d\r\n       WHERE d.id = v_observation.device_id AND d.station_id = v_observation.station_id\r\n     ) THEN\r\n    RAISE EXCEPTION 'Observation is not from a registered TEST source' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  -- A linked case always wins, including cases already opened through the device path.\r\n  SELECT c.* INTO v_case\r\n  FROM public.sentinel_monitoring_cases AS c\r\n  WHERE c.observation_id = p_observation_id AND c.mode = 'TEST';\r\n  IF FOUND THEN\r\n    RETURN QUERY SELECT v_case.id, v_case.case_version, true, v_case.finding_code, v_case.case_status;\r\n    RETURN;\r\n  END IF;\r\n\r\n  CASE v_observation.quality_status\r\n    WHEN 'UNKNOWN' THEN\r\n      v_finding := 'OBSERVATION_UNKNOWN';\r\n      v_summary := 'TEST only: observation quality unknown';\r\n      v_details := 'Operator inspection requested from a stored TEST observation. No physical measurement or hazard level is asserted.';\r\n    WHEN 'INVALID' THEN\r\n      v_finding := 'OBSERVATION_INVALID';\r\n      v_summary := 'TEST only: observation quality invalid';\r\n      v_details := 'Operator inspection requested from a stored TEST observation. This case does not represent a verified event or public warning.';\r\n    WHEN 'VALID_TEST' THEN\r\n      v_finding := 'OTHER_TEST';\r\n      v_summary := 'TEST only: operator inspection requested';\r\n      v_details := 'Stored TEST observation requires operator review of provenance and quality; no hazard level is asserted.';\r\n    ELSE\r\n      RAISE EXCEPTION 'Unsupported observation quality status' USING ERRCODE = '22023';\r\n  END CASE;\r\n\r\n  INSERT INTO public.sentinel_monitoring_cases(\r\n    station_id, observation_id, case_origin, finding_code, summary, details,\r\n    mode, idempotency_key, opened_by\r\n  ) VALUES (\r\n    v_observation.station_id, v_observation.id, 'DEVICE_TEST', v_finding, v_summary,\r\n    v_details, 'TEST', 'staff-test-observation:' || v_observation.id::text, v_actor\r\n  ) ON CONFLICT DO NOTHING\r\n  RETURNING * INTO v_case;\r\n  v_inserted := FOUND;\r\n\r\n  IF NOT v_inserted THEN\r\n    SELECT c.* INTO v_case\r\n    FROM public.sentinel_monitoring_cases AS c\r\n    WHERE c.observation_id = p_observation_id AND c.mode = 'TEST';\r\n    IF NOT FOUND THEN\r\n      RAISE EXCEPTION 'Case could not be created; retry after refreshing' USING ERRCODE = '40001';\r\n    END IF;\r\n    RETURN QUERY SELECT v_case.id, v_case.case_version, true, v_case.finding_code, v_case.case_status;\r\n    RETURN;\r\n  END IF;\r\n\r\n  INSERT INTO public.sentinel_case_open_audit(case_id, observation_id, actor_id, event_type, details)\r\n  VALUES (v_case.id, v_observation.id, v_actor, 'OPENED_FROM_OBSERVATION', 'Internal TEST case opened by an authorized staff member.');\r\n\r\n  RETURN QUERY SELECT v_case.id, v_case.case_version, false, v_case.finding_code, v_case.case_status;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_open_test_case_from_observation(uuid)",
+          "volatility": "v",
+          "result_type": "TABLE(case_id uuid, case_version integer, duplicate boolean, finding_code text, case_status text)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=\"\""
+          ],
+          "function_name": "sentinel_open_test_case_from_observation",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_id uuid; v_token text; v_code text := upper(btrim(p_device_code));\r\nBEGIN\r\n  IF auth.uid() IS NULL OR NOT public.has_staff_role(ARRAY['super_admin']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  v_token := replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');\r\n  INSERT INTO public.sentinel_device_registry(station_id,device_code,device_name,token_hash,created_by)\r\n  VALUES(p_station_id,v_code,btrim(p_device_name),encode(sha256(convert_to(v_token,'UTF8')),'hex'),auth.uid())\r\n  RETURNING id INTO v_id;\r\n  INSERT INTO public.sentinel_registry_audit(entity_type,entity_id,operation,actor_id,correlation_id,details)\r\n  VALUES('DEVICE',v_id,'CREATED',auth.uid(),coalesce(p_correlation_id,gen_random_uuid()),'Device registered; token returned once');\r\n  RETURN QUERY SELECT v_id,v_code,v_token;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_register_device(uuid,text,text,uuid)",
+          "volatility": "v",
+          "result_type": "TABLE(device_id uuid, device_code text, device_token text)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_register_device",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nDECLARE v_case public.sentinel_monitoring_cases%ROWTYPE; v_now timestamptz := now();\r\nBEGIN\r\n  IF auth.uid() IS NULL OR NOT public.has_staff_role(ARRAY['super_admin','report_verifier']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  IF p_expected_version IS NULL OR p_expected_version < 1\r\n     OR p_reason IS NULL OR length(btrim(p_reason)) NOT BETWEEN 1 AND 4000\r\n     OR p_new_status NOT IN ('IN_REVIEW','RESOLVED','DISMISSED') THEN\r\n    RAISE EXCEPTION 'Invalid review input' USING ERRCODE = '22023';\r\n  END IF;\r\n  SELECT c.* INTO v_case FROM public.sentinel_monitoring_cases c WHERE c.id = p_case_id FOR UPDATE;\r\n  IF NOT FOUND THEN RAISE EXCEPTION 'Case not found' USING ERRCODE = 'P0002'; END IF;\r\n  IF v_case.case_version <> p_expected_version THEN RAISE EXCEPTION 'Case version conflict' USING ERRCODE = '40001'; END IF;\r\n  IF NOT ((v_case.case_status = 'OPEN' AND p_new_status = 'IN_REVIEW')\r\n      OR (v_case.case_status = 'IN_REVIEW' AND p_new_status IN ('RESOLVED','DISMISSED'))) THEN\r\n    RAISE EXCEPTION 'Invalid case transition' USING ERRCODE = '22023';\r\n  END IF;\r\n  UPDATE public.sentinel_monitoring_cases c\r\n     SET case_status = p_new_status, case_version = c.case_version + 1, updated_at = v_now\r\n   WHERE c.id = p_case_id;\r\n  INSERT INTO public.sentinel_case_reviews(case_id,case_version,from_status,to_status,reason,actor_id,correlation_id,reviewed_at)\r\n  VALUES(p_case_id,v_case.case_version,v_case.case_status,p_new_status,btrim(p_reason),auth.uid(),coalesce(p_correlation_id,gen_random_uuid()),v_now);\r\n  RETURN QUERY SELECT p_case_id,p_new_status,v_case.case_version + 1,v_now;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_review_case(uuid,integer,text,text,uuid)",
+          "volatility": "v",
+          "result_type": "TABLE(case_id uuid, case_status text, case_version integer, reviewed_at timestamp with time zone)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_review_case",
+          "parallel_safety": "u",
+          "security_definer": true
+        },
+        {
+          "owner": "postgres",
+          "source": "\r\nBEGIN\r\n  IF auth.uid() IS NULL OR NOT public.has_staff_role(ARRAY['super_admin','report_verifier']) THEN\r\n    RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';\r\n  END IF;\r\n  RETURN QUERY\r\n  SELECT s.id, s.station_code, s.station_name, s.region_id,\r\n    d.id, d.device_code, h.device_state, h.battery_percent, h.observed_at,\r\n    CASE\r\n      WHEN h.observed_at IS NULL OR h.observed_at > now() + interval '5 minutes' THEN 'UNKNOWN'\r\n      WHEN h.device_state = 'OFFLINE' OR h.observed_at <= now() - interval '15 minutes' THEN 'OFFLINE'\r\n      WHEN h.device_state = 'DEGRADED' OR h.observed_at <= now() - interval '5 minutes' THEN 'STALE'\r\n      ELSE 'ONLINE'\r\n    END\r\n  FROM public.sentinel_station_registry s\r\n  LEFT JOIN public.sentinel_device_registry d ON d.station_id = s.id AND d.is_active\r\n  LEFT JOIN LATERAL (\r\n    SELECT hb.device_state, hb.battery_percent, hb.observed_at\r\n    FROM public.sentinel_device_heartbeats hb\r\n    WHERE hb.device_id = d.id\r\n    ORDER BY hb.observed_at DESC, hb.received_at DESC\r\n    LIMIT 1\r\n  ) h ON true\r\n  WHERE s.is_active\r\n  ORDER BY s.station_code, d.device_code;\r\nEND\r\n",
+          "leakproof": false,
+          "signature": "sentinel_station_dashboard()",
+          "volatility": "s",
+          "result_type": "TABLE(station_id uuid, station_code text, station_name text, region_id uuid, device_id uuid, device_code text, device_state text, battery_percent smallint, last_heartbeat_at timestamp with time zone, health_status text)",
+          "schema_name": "public",
+          "configuration": [
+            "search_path=pg_catalog, public, auth"
+          ],
+          "function_name": "sentinel_station_dashboard",
+          "parallel_safety": "u",
+          "security_definer": true
+        }
+      ],
+      "relations": [
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_calibrations"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_case_open_audit"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_case_reviews"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_device_heartbeats"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_device_registry"
+        },
+        {
+          "owner": null,
+          "relkind": null,
+          "force_rls": null,
+          "rls_enabled": null,
+          "schema_name": "public",
+          "object_exists": false,
+          "relation_name": "sentinel_evidence_metadata"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_monitoring_cases"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_observations"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_registry_audit"
+        },
+        {
+          "owner": "postgres",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "public",
+          "object_exists": true,
+          "relation_name": "sentinel_station_registry"
+        },
+        {
+          "owner": "supabase_storage_admin",
+          "relkind": "r",
+          "force_rls": false,
+          "rls_enabled": true,
+          "schema_name": "storage",
+          "object_exists": true,
+          "relation_name": "objects"
+        }
+      ],
+      "table_acl": [
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_calibrations",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_open_audit",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_case_reviews",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_heartbeats",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_device_registry",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_monitoring_cases",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_observations",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_registry_audit",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "public",
+          "is_grantable": false,
+          "relation_name": "sentinel_station_registry",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "anon",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "anon",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "anon",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "anon",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "schema_name": "storage",
+          "is_grantable": true,
+          "relation_name": "objects",
+          "privilege_type": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "schema_name": "storage",
+          "is_grantable": false,
+          "relation_name": "objects",
+          "privilege_type": "UPDATE"
+        }
+      ],
+      "constraints": [
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (calibration_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text)",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_calibration_version_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (jsonb_typeof(configuration) = 'object'::text)",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_configuration_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_created_by_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (mode = 'TEST'::text)",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_mode_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "p",
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_pkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "u",
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (station_id, calibration_version)",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_station_id_calibration_version_key",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (station_id) REFERENCES sentinel_station_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_calibrations",
+          "constraint_name": "sentinel_calibrations_station_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (app_version IS NULL OR length(app_version) <= 64)",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_app_version_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (battery_percent >= 0 AND battery_percent <= 100)",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_battery_percent_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "u",
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (device_id, event_id)",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_device_id_event_id_key",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (device_id) REFERENCES sentinel_device_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_device_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (device_state = ANY (ARRAY['ONLINE'::text, 'DEGRADED'::text, 'OFFLINE'::text]))",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_device_state_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "p",
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "table_name": "sentinel_device_heartbeats",
+          "constraint_name": "sentinel_device_heartbeats_pkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_created_by_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (device_code ~ '^[A-Z0-9][A-Z0-9_-]{2,63}$'::text)",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_device_code_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "u",
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (device_code)",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_device_code_key",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (length(btrim(device_name)) >= 2 AND length(btrim(device_name)) <= 120)",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_device_name_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "p",
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_pkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (station_id) REFERENCES sentinel_station_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_station_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (token_hash ~ '^[0-9a-f]{64}$'::text)",
+          "table_name": "sentinel_device_registry",
+          "constraint_name": "sentinel_device_registry_token_hash_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (case_origin = ANY (ARRAY['DEVICE_TEST'::text, 'OFFICIAL_SOURCE'::text]))",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_case_origin_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (case_status = ANY (ARRAY['OPEN'::text, 'IN_REVIEW'::text, 'RESOLVED'::text, 'DISMISSED'::text]))",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_case_status_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (case_version > 0)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_case_version_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (case_origin = 'DEVICE_TEST'::text AND mode = 'TEST'::text AND station_id IS NOT NULL AND source_id IS NULL AND source_check_id IS NULL OR case_origin = 'OFFICIAL_SOURCE'::text AND mode = 'OFFICIAL'::text AND station_id IS NULL AND observation_id IS NULL AND source_id IS NOT NULL AND source_check_id IS NOT NULL)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (details IS NULL OR length(details) <= 2000)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_details_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (finding_code = ANY (ARRAY['DEVICE_OFFLINE'::text, 'HEARTBEAT_STALE'::text, 'OBSERVATION_INVALID'::text, 'OBSERVATION_UNKNOWN'::text, 'SOURCE_UNAVAILABLE'::text, 'SOURCE_STALE'::text, 'OTHER_TEST'::text]))",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_finding_code_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (idempotency_key ~ '^[A-Za-z0-9._:-]{8,160}$'::text)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_idempotency_key_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "u",
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (idempotency_key)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_idempotency_key_key",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (mode = ANY (ARRAY['TEST'::text, 'OFFICIAL'::text]))",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_mode_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (observation_id) REFERENCES sentinel_observations(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_observation_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (opened_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_opened_by_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "p",
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_pkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (source_check_id) REFERENCES sentinel_source_checks(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_source_check_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (source_id) REFERENCES data_sources(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_source_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (station_id) REFERENCES sentinel_station_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_station_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (length(btrim(summary)) >= 3 AND length(btrim(summary)) <= 300)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_summary_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (visibility = 'INTERNAL'::text)",
+          "table_name": "sentinel_monitoring_cases",
+          "constraint_name": "sentinel_monitoring_cases_visibility_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (calibration_id) REFERENCES sentinel_calibrations(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_calibration_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (measured_value IS NULL AND unit IS NULL OR measured_value IS NOT NULL AND unit IS NOT NULL)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "u",
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (device_id, event_id)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_device_id_event_id_key",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (device_id) REFERENCES sentinel_device_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_device_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (evidence_path IS NULL OR evidence_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.](jpg|png)$'::text)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_evidence_path_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (jsonb_typeof(metadata) = 'object'::text)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_metadata_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (mode = 'TEST'::text)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_mode_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (observation_type = ANY (ARRAY['WATER_LEVEL'::text, 'CAMERA_FRAME'::text, 'SOURCE_STATUS'::text, 'DEVICE_STATUS'::text]))",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_observation_type_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "p",
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_pkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (quality_reason IS NULL OR length(quality_reason) <= 1000)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_quality_reason_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (quality_score >= 0::numeric AND quality_score <= 1::numeric)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_quality_score_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (quality_status = ANY (ARRAY['VALID_TEST'::text, 'INVALID'::text, 'UNKNOWN'::text]))",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_quality_status_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (source_authority IS NULL OR length(source_authority) <= 120)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_source_authority_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (source_record_id IS NULL OR length(source_record_id) <= 200)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_source_record_id_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (source_url IS NULL OR length(source_url) <= 2048)",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_source_url_check",
+          "initially_deferred": false
+        },
+        {
+          "contype": "f",
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (station_id) REFERENCES sentinel_station_registry(id) ON DELETE RESTRICT",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_station_id_fkey",
+          "initially_deferred": false
+        },
+        {
+          "contype": "c",
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (unit IS NULL OR (unit = ANY (ARRAY['cm'::text, 'mm'::text, 'boolean'::text, 'status'::text])))",
+          "table_name": "sentinel_observations",
+          "constraint_name": "sentinel_observations_unit_check",
+          "initially_deferred": false
+        }
+      ],
+      "function_acl": [
+        {
+          "grantee": "anon",
+          "signature": "has_staff_role(text[])",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "has_staff_role(text[])",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "has_staff_role(text[])",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "has_staff_role(text[])",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_create_station(text,text,uuid,uuid,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_create_station(text,text,uuid,uuid,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_create_station(text,text,uuid,uuid,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_ingest_heartbeat(text,text,uuid,timestamp with time zone,text,smallint,text)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_ingest_heartbeat(text,text,uuid,timestamp with time zone,text,smallint,text)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_ingest_observation(text,text,uuid,timestamp with time zone,text,numeric,text,text,numeric,text,uuid,text,text,text,timestamp with time zone,text,jsonb)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_ingest_observation(text,text,uuid,timestamp with time zone,text,numeric,text,text,numeric,text,uuid,text,text,text,timestamp with time zone,text,jsonb)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_issue_device_token(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_issue_device_token(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_issue_device_token(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_open_case(text,text,uuid,text,text,text,text)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_open_case(text,text,uuid,text,text,text,text)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_open_test_case_from_observation(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_open_test_case_from_observation(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_open_test_case_from_observation(uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_register_device(uuid,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_register_device(uuid,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_register_device(uuid,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_review_case(uuid,integer,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_review_case(uuid,integer,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_review_case(uuid,integer,text,text,uuid)",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "signature": "sentinel_station_dashboard()",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "signature": "sentinel_station_dashboard()",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "signature": "sentinel_station_dashboard()",
+          "is_grantable": false,
+          "privilege_type": "EXECUTE"
+        }
+      ],
+      "generated_at": "2026-12-01T02:50:22.956015+00:00",
+      "user_triggers": [],
+      "storage_bucket": {
+        "id": "sentinel-evidence",
+        "name": "sentinel-evidence",
+        "public": false,
+        "file_size_limit": 5242880,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png"
+        ],
+        "exact_bucket_contract": true
+      },
+      "affected_columns": [
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "gen_random_uuid()",
+          "ordinal_position": 1,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "device_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 2,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "event_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 3,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "timestamptz",
+          "data_type": "timestamp with time zone",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "observed_at",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 4,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "timestamptz",
+          "data_type": "timestamp with time zone",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "received_at",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "now()",
+          "ordinal_position": 5,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "device_state",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 6,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "int2",
+          "data_type": "smallint",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "battery_percent",
+          "is_nullable": "YES",
+          "numeric_scale": 0,
+          "column_default": null,
+          "ordinal_position": 7,
+          "numeric_precision": 16,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_device_heartbeats",
+          "udt_schema": "pg_catalog",
+          "column_name": "app_version",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 8,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_device_registry",
+          "udt_schema": "pg_catalog",
+          "column_name": "id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "gen_random_uuid()",
+          "ordinal_position": 1,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_device_registry",
+          "udt_schema": "pg_catalog",
+          "column_name": "station_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 2,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_device_registry",
+          "udt_schema": "pg_catalog",
+          "column_name": "device_code",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 3,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_device_registry",
+          "udt_schema": "pg_catalog",
+          "column_name": "token_hash",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 5,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "bool",
+          "data_type": "boolean",
+          "table_name": "sentinel_device_registry",
+          "udt_schema": "pg_catalog",
+          "column_name": "is_active",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "true",
+          "ordinal_position": 6,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "station_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 2,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "device_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 3,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "event_id",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 4,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "timestamptz",
+          "data_type": "timestamp with time zone",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "observed_at",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 5,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "timestamptz",
+          "data_type": "timestamp with time zone",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "received_at",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "now()",
+          "ordinal_position": 6,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "observation_type",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 7,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "numeric",
+          "data_type": "numeric",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "measured_value",
+          "is_nullable": "YES",
+          "numeric_scale": 3,
+          "column_default": null,
+          "ordinal_position": 8,
+          "numeric_precision": 12,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "unit",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 9,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "quality_status",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 10,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "numeric",
+          "data_type": "numeric",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "quality_score",
+          "is_nullable": "YES",
+          "numeric_scale": 4,
+          "column_default": null,
+          "ordinal_position": 11,
+          "numeric_precision": 5,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "quality_reason",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 12,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "uuid",
+          "data_type": "uuid",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "calibration_id",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 13,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "source_record_id",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 14,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "source_url",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 15,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "source_authority",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 16,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "timestamptz",
+          "data_type": "timestamp with time zone",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "source_fetched_at",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 17,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "evidence_path",
+          "is_nullable": "YES",
+          "numeric_scale": null,
+          "column_default": null,
+          "ordinal_position": 18,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "jsonb",
+          "data_type": "jsonb",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "metadata",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "'{}'::jsonb",
+          "ordinal_position": 19,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        },
+        {
+          "udt_name": "text",
+          "data_type": "text",
+          "table_name": "sentinel_observations",
+          "udt_schema": "pg_catalog",
+          "column_name": "mode",
+          "is_nullable": "NO",
+          "numeric_scale": null,
+          "column_default": "'TEST'::text",
+          "ordinal_position": 20,
+          "numeric_precision": null,
+          "character_maximum_length": null
+        }
+      ],
+      "migration_ledger": {
+        "note": "No static FROM reference is made to the optional ledger. Missing ledger metadata is not proof that dependency migrations were not applied.",
+        "status": "MISSING",
+        "entries": null,
+        "relation_kind": null,
+        "schema_exists": false,
+        "entries_status": "NOT_AVAILABLE_RELATION_MISSING",
+        "relation_exists": false,
+        "select_privilege": null,
+        "resolved_relation": null
+      },
+      "sentinel_policies": [
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_calibrations",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_calibrations_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_case_open_audit",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_case_open_audit_staff_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_case_reviews",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_reviews_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_device_heartbeats",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_heartbeats_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_device_registry",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_devices_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_monitoring_cases",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_cases_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_observations",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_observations_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_registry_audit",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_registry_audit_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_source_checks",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_source_checks_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text])",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "sentinel_station_registry",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_stations_internal_read",
+          "schemaname": "public",
+          "with_check": null
+        }
+      ],
+      "fail_closed_checks": {
+        "dashboard_exists": true,
+        "p4_columns_absent": true,
+        "sensitive_base_rls": true,
+        "exact_bucket_contract": true,
+        "base_relations_present": true,
+        "exact_staff_read_policy": true,
+        "evidence_metadata_absent": true,
+        "staff_role_helper_exists": true,
+        "dashboard_has_no_dependents": true,
+        "rejected_rows_with_measurement": 0,
+        "valid_rows_without_calibration": 0,
+        "base_quality_constraint_present": true,
+        "rekanvision_heartbeat_rpc_absent": true,
+        "rekanvision_observation_rpc_absent": true
+      },
+      "dashboard_dependents": [],
+      "project_ref_expected": "uiuiouosblyuqgnvfpeh",
+      "storage_select_policies": [
+        {
+          "cmd": "SELECT",
+          "qual": "((bucket_id = 'article-media'::text) AND ((EXISTS ( SELECT 1\n   FROM articles a\n  WHERE ((a.cover_image_path = ('article-media/'::text || objects.name)) AND starts_with(objects.name, (('articles/'::text || (a.id)::text) || '/'::text)) AND (a.publication_status = 'published'::text) AND (a.published_at IS NOT NULL)))) OR has_staff_role(ARRAY['super_admin'::text, 'information_manager'::text])))",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "PERMISSIVE",
+          "policyname": "rs_article_media_read",
+          "schemaname": "storage",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((bucket_id <> 'article-media'::text) OR (EXISTS ( SELECT 1\n   FROM articles a\n  WHERE ((a.cover_image_path = ('article-media/'::text || objects.name)) AND starts_with(objects.name, (('articles/'::text || (a.id)::text) || '/'::text)) AND (a.publication_status = 'published'::text) AND (a.published_at IS NOT NULL)))) OR has_staff_role(ARRAY['super_admin'::text, 'information_manager'::text]))",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "RESTRICTIVE",
+          "policyname": "rs_article_media_visibility",
+          "schemaname": "storage",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((bucket_id = 'event-media'::text) AND ((EXISTS ( SELECT 1\n   FROM (event_media_assets m\n     JOIN disaster_events e ON ((e.id = m.event_id)))\n  WHERE ((m.storage_path = objects.name) AND (m.state = 'current'::text) AND (e.published_at IS NOT NULL) AND (e.verification_status = ANY (ARRAY['source_confirmed'::text, 'staff_verified'::text]))))) OR has_staff_role(ARRAY['super_admin'::text, 'information_manager'::text])))",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "PERMISSIVE",
+          "policyname": "rs_event_media_read",
+          "schemaname": "storage",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((bucket_id <> 'event-media'::text) OR (EXISTS ( SELECT 1\n   FROM (event_media_assets m\n     JOIN disaster_events e ON ((e.id = m.event_id)))\n  WHERE ((m.storage_path = objects.name) AND (m.state = 'current'::text) AND (e.published_at IS NOT NULL) AND (e.verification_status = ANY (ARRAY['source_confirmed'::text, 'staff_verified'::text]))))) OR has_staff_role(ARRAY['super_admin'::text, 'information_manager'::text]))",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "RESTRICTIVE",
+          "policyname": "rs_event_media_visibility",
+          "schemaname": "storage",
+          "with_check": null
+        },
+        {
+          "cmd": "ALL",
+          "qual": "(bucket_id <> 'report-evidence'::text)",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "RESTRICTIVE",
+          "policyname": "rs_live_private_evidence",
+          "schemaname": "storage",
+          "with_check": "(bucket_id <> 'report-evidence'::text)"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(bucket_id = 'public-report-evidence'::text)",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "PERMISSIVE",
+          "policyname": "rs_public_report_evidence_read",
+          "schemaname": "storage",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((bucket_id = 'sentinel-evidence'::text) AND has_staff_role(ARRAY['super_admin'::text, 'report_verifier'::text]))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "objects",
+          "permissive": "PERMISSIVE",
+          "policyname": "sentinel_evidence_staff_read",
+          "schemaname": "storage",
+          "with_check": null
+        }
+      ],
+      "sentinel_view_dependencies": []
+    }
+  }
+]

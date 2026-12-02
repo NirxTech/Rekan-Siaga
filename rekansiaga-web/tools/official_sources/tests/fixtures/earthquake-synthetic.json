@@ -1,0 +1,18 @@
+{
+  "Infogempa": {
+    "gempa": {
+      "Tanggal": "01 Feb 2030",
+      "Jam": "07:00:00 WIB",
+      "DateTime": "2030-02-01T00:00:00+00:00",
+      "Coordinates": "-0.95,100.36",
+      "Lintang": "0.95 LS",
+      "Bujur": "100.36 BT",
+      "Magnitude": "4.1",
+      "Kedalaman": "10 km",
+      "Wilayah": "DATA UJI SINTETIS — bukan peristiwa aktual",
+      "Potensi": "Pernyataan potensi dari sumber resmi (fixture sintetis)",
+      "Dirasakan": "",
+      "Shakemap": ""
+    }
+  }
+}

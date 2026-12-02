@@ -1,0 +1,13 @@
+{
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "routeChecks": [],
+  "interactions": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "screenshots": [],
+  "failure": "CDP timeout: Page.enable"
+}

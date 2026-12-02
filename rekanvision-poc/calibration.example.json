@@ -1,0 +1,15 @@
+{
+  "calibration_version": "LOCAL-CAL-001",
+  "mode": "TEST",
+  "roi": [40, 30, 280, 300],
+  "zero_level_y_px": 290,
+  "known_level_y_px": 90,
+  "known_height_cm": 100.0,
+  "minimum_laplacian_variance": 25.0,
+  "minimum_edge_contrast": 8.0,
+  "minimum_peak_ratio": 2.5,
+  "anchor_template": "anchor.png",
+  "anchor_box": [50, 40, 24, 24],
+  "anchor_search_radius_px": 32,
+  "minimum_anchor_match": 0.82
+}

@@ -1,0 +1,50 @@
+/* Approved Gate 3–5 values. Fixed brand colors and theme-aware semantic roles. */
+@font-face{font-family:Inter;src:url('/fonts/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --brand-primary:#0f6674;--brand-secondary:#243b53;--brand-accent:#f4b860;
+  --background:#f7f9fa;--background-cool:#eff4f5;--surface:#ffffff;--surface-subtle:#eff4f5;
+  --text:#172b35;--muted:#475b65;--border:#d9e2e5;--border-control:#71838c;
+  --primary:#0f6674;--primary-hover:#0c5360;--primary-pressed:#083f49;--on-primary:#ffffff;
+  --secondary:#243b53;--on-secondary:#ffffff;--accent:#f4b860;--on-accent:#3f2a0b;
+  --tint:#e0f2f3;--on-selected:#084b57;--primary-soft:var(--tint);--focus-ring:#1d4ed8;
+  --disabled-fill:#e4e9ec;--disabled-text:#52636b;
+  --success:#166534;--success-soft:#dcfce7;--warning:#854d0e;--warning-soft:#fef3c7;
+  --danger:#b42318;--danger-soft:#fee4e2;--error:var(--danger);--error-soft:var(--danger-soft);
+  --danger-fill:#b42318;--danger-hover:#912018;--danger-pressed:#731b15;--on-danger:#ffffff;
+  --info:#1d4ed8;--info-soft:#dbeafe;
+  --map-flood:#1d4ed8;--map-earthquake:#6d28d9;--map-fire:#9a3412;--map-volcano:#9d174d;--map-landslide:#713f12;--map-help:#334155;--map-other:#334155;
+  --chart-1:#1d4ed8;--chart-2:#7e22ce;--chart-3:#9d174d;--chart-4:#9a3412;--chart-5:#3f6212;--chart-6:#334155;
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space:var(--space-2);
+  --font-body:Inter,system-ui,sans-serif;
+  --text-xs:.75rem;--text-sm:.875rem;--text-md:1rem;--text-lg:1.125rem;--text-xl:1.25rem;--text-2xl:1.75rem;--text-3xl:2.25rem;--text-display:3rem;
+  --line-body:1.625;--line-heading:1.25;--weight-normal:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;
+  --radius-sm:.5rem;--radius-control:.75rem;--radius:1rem;--radius-card:var(--radius);--radius-dialog:1rem;--radius-pill:999px;
+  --elevation-card:0 6px 14px rgb(17 24 39 / .07);--shadow-card:var(--elevation-card);--shadow-dialog:0 24px 64px rgb(17 24 39 / .18);
+  --container-width:75rem;--dialog-width:34rem;--control-height:2.75rem;--duration-fast:150ms;--duration-panel:200ms;--overlay:rgb(17 24 39 / .48);
+  /* Shared motion scale: micro 120–200ms, panels 180–300ms, pages 250–400ms. */
+  --motion-micro:160ms;--motion-panel:240ms;--motion-page:320ms;--motion-ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --background:#101d24;--background-cool:#203640;--surface:#172a33;--surface-subtle:#203640;
+  --text:#edf5f7;--muted:#b4c7cf;--border:#3b515b;--border-control:#8299a4;
+  --primary:#7dd8df;--primary-hover:#a2e5e9;--primary-pressed:#bceff1;--on-primary:#07343c;
+  --secondary:#bed4e8;--on-secondary:#172c42;--accent:#efc080;
+  --tint:#153f48;--on-selected:#a2e5e9;--focus-ring:#93c5fd;
+  --disabled-fill:#30434d;--disabled-text:#b0bec5;
+  --success:#86efac;--success-soft:#163b2a;--warning:#fde68a;--warning-soft:#3a2b0b;
+  --danger:#fda29b;--danger-soft:#4a211f;--danger-fill:#fda29b;--danger-hover:#fec5c0;--danger-pressed:#fee4e2;--on-danger:#4a1510;
+  --info:#93c5fd;--info-soft:#1c3555;
+  --map-flood:#93c5fd;--map-earthquake:#c4b5fd;--map-fire:#fdba74;--map-volcano:#f9a8d4;--map-landslide:#eac59a;--map-help:#cbd5e1;--map-other:#cbd5e1;
+  --chart-1:#93c5fd;--chart-2:#d8b4fe;--chart-3:#f9a8d4;--chart-4:#fdba74;--chart-5:#bef264;--chart-6:#cbd5e1;
+}
+/* High contrast enhances the selected theme independently of dark mode. */
+:root[data-contrast=true]{--text:#0b1e27;--muted:#263f4b;--border:#475b65;--border-control:#475b65}
+:root[data-theme=dark][data-contrast=true]{--text:#ffffff;--muted:#edf5f7;--border:#8299a4;--border-control:#b4c7cf}
+@theme inline{
+  --color-primary:var(--primary);--color-background:var(--background);--color-surface:var(--surface);--color-ink:var(--text);--color-muted:var(--muted);--color-line:var(--border);
+  --color-success:var(--success);--color-warning:var(--warning);--color-danger:var(--danger);--color-info:var(--info);
+  --font-sans:var(--font-body);--radius-card:var(--radius);--shadow-card:var(--elevation-card);
+}
+@theme{--breakpoint-sm:30rem;--breakpoint-md:50rem;--breakpoint-lg:75rem}

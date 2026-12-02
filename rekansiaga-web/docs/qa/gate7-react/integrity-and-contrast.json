@@ -1,0 +1,278 @@
+{
+  "status": "PASS_LOCAL",
+  "date": "2026-11-09",
+  "logoSha256": "9e91c8f01318fc1a03ab30804eb745f3e6d1cf0a896644d3e6e49b307b9b6a5a",
+  "masterByteIdentical": true,
+  "protectedPaths": [
+    "src/features/auth",
+    "src/features/admin",
+    "src/features/content",
+    "src/features/reports",
+    "src/features/drafts",
+    "src/app/router",
+    "src/lib",
+    "src/types",
+    "supabase",
+    "lib",
+    "android",
+    "package.json",
+    "package-lock.json",
+    "vite.config.ts"
+  ],
+  "protectedPathsUnchanged": true,
+  "contrast": [
+    {
+      "mode": "light",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 14.65057598384257
+    },
+    {
+      "mode": "light",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 7.113170890679174
+    },
+    {
+      "mode": "light",
+      "foreground": "on-primary",
+      "background": "primary",
+      "minimum": 4.5,
+      "ratio": 6.618236036119617
+    },
+    {
+      "mode": "light",
+      "foreground": "on-primary",
+      "background": "primary-hover",
+      "minimum": 4.5,
+      "ratio": 8.671090323697157
+    },
+    {
+      "mode": "light",
+      "foreground": "on-primary",
+      "background": "primary-pressed",
+      "minimum": 4.5,
+      "ratio": 11.554108155460112
+    },
+    {
+      "mode": "light",
+      "foreground": "on-selected",
+      "background": "tint",
+      "minimum": 4.5,
+      "ratio": 8.43144087628354
+    },
+    {
+      "mode": "light",
+      "foreground": "on-secondary",
+      "background": "secondary",
+      "minimum": 4.5,
+      "ratio": 11.503659075219645
+    },
+    {
+      "mode": "light",
+      "foreground": "on-accent",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 7.67219041434182
+    },
+    {
+      "mode": "light",
+      "foreground": "success",
+      "background": "success-soft",
+      "minimum": 4.5,
+      "ratio": 6.4923831516894746
+    },
+    {
+      "mode": "light",
+      "foreground": "warning",
+      "background": "warning-soft",
+      "minimum": 4.5,
+      "ratio": 6.152649034202301
+    },
+    {
+      "mode": "light",
+      "foreground": "danger",
+      "background": "danger-soft",
+      "minimum": 4.5,
+      "ratio": 5.450312079181251
+    },
+    {
+      "mode": "light",
+      "foreground": "info",
+      "background": "info-soft",
+      "minimum": 4.5,
+      "ratio": 5.4928674915472
+    },
+    {
+      "mode": "light",
+      "foreground": "on-danger",
+      "background": "danger-fill",
+      "minimum": 4.5,
+      "ratio": 6.57428861557707
+    },
+    {
+      "mode": "light",
+      "foreground": "on-danger",
+      "background": "danger-hover",
+      "minimum": 4.5,
+      "ratio": 8.664285795100055
+    },
+    {
+      "mode": "light",
+      "foreground": "on-danger",
+      "background": "danger-pressed",
+      "minimum": 4.5,
+      "ratio": 11.072624383807675
+    },
+    {
+      "mode": "light",
+      "foreground": "border-control",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.9419209418079793
+    },
+    {
+      "mode": "light",
+      "foreground": "border-control",
+      "background": "surface-subtle",
+      "minimum": 3,
+      "ratio": 3.5531597566147606
+    },
+    {
+      "mode": "light",
+      "foreground": "focus-ring",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 6.701618401398807
+    },
+    {
+      "mode": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.427066692339029
+    },
+    {
+      "mode": "dark",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.485836057413445
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-primary",
+      "background": "primary",
+      "minimum": 4.5,
+      "ratio": 8.150782479440927
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-primary",
+      "background": "primary-hover",
+      "minimum": 4.5,
+      "ratio": 9.531033776533704
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-primary",
+      "background": "primary-pressed",
+      "minimum": 4.5,
+      "ratio": 10.70282115214307
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-selected",
+      "background": "tint",
+      "minimum": 4.5,
+      "ratio": 8.124654343034885
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-secondary",
+      "background": "secondary",
+      "minimum": 4.5,
+      "ratio": 9.3346243630357
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-accent",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 8.092245565524008
+    },
+    {
+      "mode": "dark",
+      "foreground": "success",
+      "background": "success-soft",
+      "minimum": 4.5,
+      "ratio": 8.833311105813172
+    },
+    {
+      "mode": "dark",
+      "foreground": "warning",
+      "background": "warning-soft",
+      "minimum": 4.5,
+      "ratio": 11.018981034086314
+    },
+    {
+      "mode": "dark",
+      "foreground": "danger",
+      "background": "danger-soft",
+      "minimum": 4.5,
+      "ratio": 7.077520604961644
+    },
+    {
+      "mode": "dark",
+      "foreground": "info",
+      "background": "info-soft",
+      "minimum": 4.5,
+      "ratio": 6.89166488112749
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-danger",
+      "background": "danger-fill",
+      "minimum": 4.5,
+      "ratio": 7.694600524549669
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-danger",
+      "background": "danger-hover",
+      "minimum": 4.5,
+      "ratio": 9.930754728762764
+    },
+    {
+      "mode": "dark",
+      "foreground": "on-danger",
+      "background": "danger-pressed",
+      "minimum": 4.5,
+      "ratio": 12.383176980694104
+    },
+    {
+      "mode": "dark",
+      "foreground": "border-control",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.975005371299389
+    },
+    {
+      "mode": "dark",
+      "foreground": "border-control",
+      "background": "surface-subtle",
+      "minimum": 3,
+      "ratio": 4.234058088151549
+    },
+    {
+      "mode": "dark",
+      "foreground": "focus-ring",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 8.227574676162646
+    }
+  ],
+  "limits": "Token contrast and source integrity only; not full WCAG, live backend, or Android runtime acceptance"
+}

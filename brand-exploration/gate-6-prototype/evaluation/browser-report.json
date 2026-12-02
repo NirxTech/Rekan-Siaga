@@ -1,0 +1,1259 @@
+{
+  "kind": "Standalone Gate 6 prototype only; no production, Flutter runtime, APIs, users or security acceptance",
+  "date": "2026-11-08",
+  "checks": [
+    {
+      "test": "Inter local font loaded",
+      "pass": true
+    },
+    {
+      "test": "Public has seven original primary destinations",
+      "pass": true
+    },
+    {
+      "test": "Single h1",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=theme]",
+      "pass": true
+    },
+    {
+      "test": "Dark theme enabled",
+      "pass": true
+    },
+    {
+      "test": "Admin has thirteen original destinations",
+      "pass": true
+    },
+    {
+      "test": "Android retains five original primary tabs",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=theme]",
+      "pass": true
+    },
+    {
+      "test": "Public category filter works",
+      "pass": true
+    },
+    {
+      "test": "Filtered empty differs from no data",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=reset-filter]",
+      "pass": true
+    },
+    {
+      "test": "Reset restores three example events",
+      "pass": true
+    },
+    {
+      "test": "Event detail separates warning severity",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-marker=K02]",
+      "pass": true
+    },
+    {
+      "test": "Map selection shows related example",
+      "pass": true
+    },
+    {
+      "test": "target exists #check-draft",
+      "pass": true
+    },
+    {
+      "test": "Form summary catches six invalid inputs",
+      "pass": true
+    },
+    {
+      "test": "Form error summary receives focus",
+      "pass": true
+    },
+    {
+      "test": "target exists #check-draft",
+      "pass": true
+    },
+    {
+      "test": "Valid example opens draft-only dialog",
+      "pass": true
+    },
+    {
+      "test": "Initial dialog focus is title",
+      "pass": true
+    },
+    {
+      "test": "Tab stays inside modal",
+      "pass": true
+    },
+    {
+      "test": "Escape closes and restores trigger focus",
+      "pass": true
+    },
+    {
+      "test": "Admin search matches tracking code",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=review]",
+      "pass": true
+    },
+    {
+      "test": "Review only opens confirmation",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=finish-review]",
+      "pass": true
+    },
+    {
+      "test": "Review does not change source example status",
+      "pass": true
+    },
+    {
+      "test": "Denied view displays fail-closed wording",
+      "pass": true
+    },
+    {
+      "test": "Expired view distinct",
+      "pass": true
+    },
+    {
+      "test": "Error is not safe/zero",
+      "pass": true
+    },
+    {
+      "test": "Offline includes last loaded time",
+      "pass": true
+    },
+    {
+      "test": "Loading region is busy",
+      "pass": true
+    },
+    {
+      "test": "Empty not safety claim",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html# at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded public.html# at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#pemantauan at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded public.html#pemantauan at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#laporan at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded public.html#laporan at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#peta at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded public.html#peta at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#kejadian-K01 at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded public.html#kejadian-K01 at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html# at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded admin.html# at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded admin.html#laporan at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan-CONTOH-R01 at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded admin.html#laporan-CONTOH-R01 at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html# at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded android.html# at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#laporan at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded android.html#laporan at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#peta at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded android.html#peta at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow components.html# at 320",
+      "pass": true,
+      "viewport": 320,
+      "body": 305,
+      "scroll": 305
+    },
+    {
+      "test": "Assets decoded components.html# at 320",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html# at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded public.html# at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#pemantauan at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded public.html#pemantauan at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#laporan at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded public.html#laporan at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#peta at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded public.html#peta at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#kejadian-K01 at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded public.html#kejadian-K01 at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html# at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded admin.html# at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded admin.html#laporan at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan-CONTOH-R01 at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded admin.html#laporan-CONTOH-R01 at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html# at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded android.html# at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#laporan at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded android.html#laporan at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#peta at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded android.html#peta at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow components.html# at 390",
+      "pass": true,
+      "viewport": 390,
+      "body": 375,
+      "scroll": 375
+    },
+    {
+      "test": "Assets decoded components.html# at 390",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html# at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded public.html# at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#pemantauan at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded public.html#pemantauan at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#laporan at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded public.html#laporan at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#peta at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded public.html#peta at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#kejadian-K01 at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded public.html#kejadian-K01 at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html# at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded admin.html# at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded admin.html#laporan at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan-CONTOH-R01 at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded admin.html#laporan-CONTOH-R01 at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html# at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded android.html# at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#laporan at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded android.html#laporan at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#peta at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded android.html#peta at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow components.html# at 768",
+      "pass": true,
+      "viewport": 768,
+      "body": 753,
+      "scroll": 753
+    },
+    {
+      "test": "Assets decoded components.html# at 768",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html# at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded public.html# at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#pemantauan at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded public.html#pemantauan at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#laporan at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded public.html#laporan at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#peta at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded public.html#peta at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow public.html#kejadian-K01 at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded public.html#kejadian-K01 at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html# at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded admin.html# at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1440,
+      "scroll": 1440
+    },
+    {
+      "test": "Assets decoded admin.html#laporan at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow admin.html#laporan-CONTOH-R01 at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded admin.html#laporan-CONTOH-R01 at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html# at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded android.html# at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#laporan at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded android.html#laporan at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow android.html#peta at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded android.html#peta at 1440",
+      "pass": true
+    },
+    {
+      "test": "No page horizontal overflow components.html# at 1440",
+      "pass": true,
+      "viewport": 1440,
+      "body": 1425,
+      "scroll": 1425
+    },
+    {
+      "test": "Assets decoded components.html# at 1440",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=menu]",
+      "pass": true
+    },
+    {
+      "test": "Mobile navigation expands with aria state",
+      "pass": true
+    },
+    {
+      "test": "target exists [data-action=theme]",
+      "pass": true
+    },
+    {
+      "test": "Reduced motion removes transitions",
+      "pass": true
+    },
+    {
+      "test": "200 percent text reflows without page overflow",
+      "pass": true
+    },
+    {
+      "test": "Skip link first keyboard target",
+      "pass": true
+    },
+    {
+      "test": "Skip link focuses main without changing screen",
+      "pass": true
+    },
+    {
+      "test": "target exists .footer-links a[href=\"#darurat\"]",
+      "pass": true
+    },
+    {
+      "test": "Gallery supporting link reaches public screen",
+      "pass": true
+    },
+    {
+      "test": "target exists #public-nav a[href=\"#pemantauan\"]",
+      "pass": true
+    },
+    {
+      "test": "Component page navigation reaches public screen",
+      "pass": true
+    },
+    {
+      "test": "Android representative action targets at least 48 CSS px in browser model",
+      "pass": true,
+      "targets": [
+        {
+          "label": "Buka peringatan contoh",
+          "width": 48,
+          "height": 48
+        },
+        {
+          "label": "Gunakan lokasi perangkat",
+          "width": 261.296875,
+          "height": 48
+        },
+        {
+          "label": "Saya memahami penggunaan data dan telah memeriksa informasi laporan.",
+          "width": 294,
+          "height": 68.25
+        },
+        {
+          "label": "Periksa draf contoh",
+          "width": 211.765625,
+          "height": 48
+        },
+        {
+          "label": "Lihat hasil pengiriman contoh",
+          "width": 259.78125,
+          "height": 48
+        },
+        {
+          "label": "Laporan saya",
+          "width": 294,
+          "height": 48
+        },
+        {
+          "label": "Buka pusat darurat",
+          "width": 294,
+          "height": 48
+        },
+        {
+          "label": "Beranda",
+          "width": 73.390625,
+          "height": 64
+        },
+        {
+          "label": "Informasi",
+          "width": 73.40625,
+          "height": 64
+        },
+        {
+          "label": "Peta",
+          "width": 73.390625,
+          "height": 64
+        },
+        {
+          "label": "Lapor",
+          "width": 73.40625,
+          "height": 64
+        },
+        {
+          "label": "Donasi",
+          "width": 73.40625,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "test": "Browser accessibility tree exposes main landmark",
+      "pass": true
+    },
+    {
+      "test": "Browser accessibility tree exposes labeled report textbox",
+      "pass": true
+    },
+    {
+      "test": "Contrast light text/surface",
+      "pass": true,
+      "ratio": 14.65057598384257,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light muted/surface",
+      "pass": true,
+      "ratio": 7.113170890679174,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light on-primary/primary",
+      "pass": true,
+      "ratio": 6.618236036119617,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light on-primary/hover",
+      "pass": true,
+      "ratio": 8.671090323697157,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light on-primary/pressed",
+      "pass": true,
+      "ratio": 11.554108155460112,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light on-accent/accent",
+      "pass": true,
+      "ratio": 7.67219041434182,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light on-selected/selected",
+      "pass": true,
+      "ratio": 8.43144087628354,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light success/success-bg",
+      "pass": true,
+      "ratio": 6.4923831516894746,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light warning/warning-bg",
+      "pass": true,
+      "ratio": 6.152649034202301,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light danger/danger-bg",
+      "pass": true,
+      "ratio": 5.450312079181251,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light info/info-bg",
+      "pass": true,
+      "ratio": 5.4928674915472,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast light control/surface",
+      "pass": true,
+      "ratio": 3.9419209418079793,
+      "minimum": 3
+    },
+    {
+      "test": "Contrast light control/subtle",
+      "pass": true,
+      "ratio": 3.5531597566147606,
+      "minimum": 3
+    },
+    {
+      "test": "Contrast light focus/surface",
+      "pass": true,
+      "ratio": 6.701618401398807,
+      "minimum": 3
+    },
+    {
+      "test": "Contrast dark text/surface",
+      "pass": true,
+      "ratio": 13.427066692339029,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark muted/surface",
+      "pass": true,
+      "ratio": 8.485836057413445,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark on-primary/primary",
+      "pass": true,
+      "ratio": 8.150782479440927,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark on-primary/hover",
+      "pass": true,
+      "ratio": 9.531033776533704,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark on-primary/pressed",
+      "pass": true,
+      "ratio": 10.70282115214307,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark on-accent/accent",
+      "pass": true,
+      "ratio": 8.092245565524008,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark on-selected/selected",
+      "pass": true,
+      "ratio": 8.124654343034885,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark success/success-bg",
+      "pass": true,
+      "ratio": 8.833311105813172,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark warning/warning-bg",
+      "pass": true,
+      "ratio": 11.018981034086314,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark danger/danger-bg",
+      "pass": true,
+      "ratio": 7.077520604961644,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark info/info-bg",
+      "pass": true,
+      "ratio": 6.89166488112749,
+      "minimum": 4.5
+    },
+    {
+      "test": "Contrast dark control/surface",
+      "pass": true,
+      "ratio": 4.975005371299389,
+      "minimum": 3
+    },
+    {
+      "test": "Contrast dark control/subtle",
+      "pass": true,
+      "ratio": 4.234058088151549,
+      "minimum": 3
+    },
+    {
+      "test": "Contrast dark focus/surface",
+      "pass": true,
+      "ratio": 8.227574676162646,
+      "minimum": 3
+    },
+    {
+      "test": "Direct HTML file renders with local Inter and logo",
+      "pass": true
+    },
+    {
+      "test": "No external HTTP requests",
+      "pass": true,
+      "requests": []
+    },
+    {
+      "test": "No failed local assets",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "test": "No runtime exceptions",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    "01-public-desktop.png",
+    "04-public-dark.png",
+    "02-admin-desktop.png",
+    "03-android-home.png",
+    "05-android-dark.png",
+    "06-public-monitoring.png",
+    "07-public-event-detail.png",
+    "08-public-map.png",
+    "09-public-form-errors.png",
+    "10-public-draft-dialog.png",
+    "11-admin-reports.png",
+    "12-admin-detail.png",
+    "13-admin-confirmation.png",
+    "14-admin-access-denied.png",
+    "15-public-mobile-error.png",
+    "16-public-mobile-offline.png",
+    "17-android-report.png",
+    "18-android-map.png",
+    "19-components-and-logo.png",
+    "20-public-mobile.png",
+    "21-admin-mobile.png",
+    "22-admin-dark.png",
+    "23-text-scale-200.png",
+    "00-gallery.png"
+  ],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "failedAssets": [],
+  "contrast": [
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "surface",
+      "f": "#172b35",
+      "b": "#fff",
+      "minimum": 4.5,
+      "ratio": 14.65057598384257
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "surface",
+      "f": "#475b65",
+      "b": "#fff",
+      "minimum": 4.5,
+      "ratio": 7.113170890679174
+    },
+    {
+      "theme": "light",
+      "foreground": "on-primary",
+      "background": "primary",
+      "f": "#fff",
+      "b": "#0f6674",
+      "minimum": 4.5,
+      "ratio": 6.618236036119617
+    },
+    {
+      "theme": "light",
+      "foreground": "on-primary",
+      "background": "hover",
+      "f": "#fff",
+      "b": "#0c5360",
+      "minimum": 4.5,
+      "ratio": 8.671090323697157
+    },
+    {
+      "theme": "light",
+      "foreground": "on-primary",
+      "background": "pressed",
+      "f": "#fff",
+      "b": "#083f49",
+      "minimum": 4.5,
+      "ratio": 11.554108155460112
+    },
+    {
+      "theme": "light",
+      "foreground": "on-accent",
+      "background": "accent",
+      "f": "#3f2a0b",
+      "b": "#f4b860",
+      "minimum": 4.5,
+      "ratio": 7.67219041434182
+    },
+    {
+      "theme": "light",
+      "foreground": "on-selected",
+      "background": "selected",
+      "f": "#084b57",
+      "b": "#e0f2f3",
+      "minimum": 4.5,
+      "ratio": 8.43144087628354
+    },
+    {
+      "theme": "light",
+      "foreground": "success",
+      "background": "success-bg",
+      "f": "#166534",
+      "b": "#dcfce7",
+      "minimum": 4.5,
+      "ratio": 6.4923831516894746
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "warning-bg",
+      "f": "#854d0e",
+      "b": "#fef3c7",
+      "minimum": 4.5,
+      "ratio": 6.152649034202301
+    },
+    {
+      "theme": "light",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "f": "#b42318",
+      "b": "#fee4e2",
+      "minimum": 4.5,
+      "ratio": 5.450312079181251
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "background": "info-bg",
+      "f": "#1d4ed8",
+      "b": "#dbeafe",
+      "minimum": 4.5,
+      "ratio": 5.4928674915472
+    },
+    {
+      "theme": "light",
+      "foreground": "control",
+      "background": "surface",
+      "f": "#71838c",
+      "b": "#fff",
+      "minimum": 3,
+      "ratio": 3.9419209418079793
+    },
+    {
+      "theme": "light",
+      "foreground": "control",
+      "background": "subtle",
+      "f": "#71838c",
+      "b": "#eff4f5",
+      "minimum": 3,
+      "ratio": 3.5531597566147606
+    },
+    {
+      "theme": "light",
+      "foreground": "focus",
+      "background": "surface",
+      "f": "#1d4ed8",
+      "b": "#fff",
+      "minimum": 3,
+      "ratio": 6.701618401398807
+    },
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "f": "#edf5f7",
+      "b": "#172a33",
+      "minimum": 4.5,
+      "ratio": 13.427066692339029
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "surface",
+      "f": "#b4c7cf",
+      "b": "#172a33",
+      "minimum": 4.5,
+      "ratio": 8.485836057413445
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-primary",
+      "background": "primary",
+      "f": "#07343c",
+      "b": "#7dd8df",
+      "minimum": 4.5,
+      "ratio": 8.150782479440927
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-primary",
+      "background": "hover",
+      "f": "#07343c",
+      "b": "#a2e5e9",
+      "minimum": 4.5,
+      "ratio": 9.531033776533704
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-primary",
+      "background": "pressed",
+      "f": "#07343c",
+      "b": "#bceff1",
+      "minimum": 4.5,
+      "ratio": 10.70282115214307
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-accent",
+      "background": "accent",
+      "f": "#3f2a0b",
+      "b": "#efc080",
+      "minimum": 4.5,
+      "ratio": 8.092245565524008
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-selected",
+      "background": "selected",
+      "f": "#a2e5e9",
+      "b": "#153f48",
+      "minimum": 4.5,
+      "ratio": 8.124654343034885
+    },
+    {
+      "theme": "dark",
+      "foreground": "success",
+      "background": "success-bg",
+      "f": "#86efac",
+      "b": "#163b2a",
+      "minimum": 4.5,
+      "ratio": 8.833311105813172
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "warning-bg",
+      "f": "#fde68a",
+      "b": "#3a2b0b",
+      "minimum": 4.5,
+      "ratio": 11.018981034086314
+    },
+    {
+      "theme": "dark",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "f": "#fda29b",
+      "b": "#4a211f",
+      "minimum": 4.5,
+      "ratio": 7.077520604961644
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "background": "info-bg",
+      "f": "#93c5fd",
+      "b": "#1c3555",
+      "minimum": 4.5,
+      "ratio": 6.89166488112749
+    },
+    {
+      "theme": "dark",
+      "foreground": "control",
+      "background": "surface",
+      "f": "#8299a4",
+      "b": "#172a33",
+      "minimum": 3,
+      "ratio": 4.975005371299389
+    },
+    {
+      "theme": "dark",
+      "foreground": "control",
+      "background": "subtle",
+      "f": "#8299a4",
+      "b": "#203640",
+      "minimum": 3,
+      "ratio": 4.234058088151549
+    },
+    {
+      "theme": "dark",
+      "foreground": "focus",
+      "background": "surface",
+      "f": "#93c5fd",
+      "b": "#172a33",
+      "minimum": 3,
+      "ratio": 8.227574676162646
+    }
+  ],
+  "result": "PASS"
+}

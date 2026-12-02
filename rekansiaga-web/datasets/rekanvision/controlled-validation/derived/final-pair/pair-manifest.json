@@ -1,0 +1,49 @@
+{
+  "mode": "TEST",
+  "pair_id": "TEST-FINAL-PAIR-01",
+  "frames": [
+    {
+      "file": "reference_01.jpeg",
+      "role": "EMPTY_REFERENCE",
+      "sha256": "9e4059cc297ab694f30bdf0c3f3a2a8e2a9f5e29d32bae5f43f97ea2909d718c",
+      "file_size_bytes": 194382,
+      "frame_size_px": [
+        1080,
+        1440
+      ],
+      "capture_time": null,
+      "visible_ruler_marks": {
+        "10_cm_y_px_approx": 775,
+        "2_cm_y_px_approx": 1380
+      },
+      "scale_px_per_cm_approx": 75.625
+    },
+    {
+      "file": "measurement_01.jpeg",
+      "role": "WATER_MEASUREMENT",
+      "sha256": "c4bacef8ec5be41de0d1cda6e9f1912452bab366e9d8c44aef43e5ae6b194a8e",
+      "file_size_bytes": 255160,
+      "frame_size_px": [
+        1080,
+        1440
+      ],
+      "capture_time": null,
+      "visible_ruler_marks": {
+        "10_cm_y_px_approx": 600,
+        "2_cm_y_px_approx": 1045
+      },
+      "scale_px_per_cm_approx": 55.625
+    }
+  ],
+  "reference_plane": "EXTERNAL_RULER",
+  "zero_offset_cm": 1.95,
+  "zero_offset_status": "PROVISIONAL_OWNER_ESTIMATE",
+  "ground_truth_cm": null,
+  "ground_truth_status": "NOT_RECORDED",
+  "pair_geometry_verified": false,
+  "paired_result": "paired-assessment.json",
+  "measurement_self_diagnostic": "self-assessment.json",
+  "mae_cm": null,
+  "rmse_cm": null,
+  "public_alert_eligible": false
+}

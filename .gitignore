@@ -1,0 +1,35 @@
+# Environment configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Credential and private key files
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+*-credentials.json
+service-account*.json
+
+# Dependencies and generated output
+.venv/
+node_modules/
+build/
+.dart_tool/
+
+# Temporary data
+tmp/
+pg-restore-test/
+
+# AI Agents & Local Prompts
+.agents/
+.codex/
+.impeccable/
+Prompt/
+AGENTS.md
+operator-evidence
